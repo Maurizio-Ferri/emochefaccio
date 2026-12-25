@@ -88,3 +88,10 @@ import("./generated/comuni.json")
   .catch(() => {
     /* si può comunque scegliere la Regione */
   });
+
+// il sito funziona anche senza rete e si può installare (vedi scripts/build-sw.mjs); in sviluppo no, per non servire file vecchi
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
+    /* senza service worker il sito resta un normale sito */
+  }));
+}

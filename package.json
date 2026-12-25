@@ -9,7 +9,7 @@
     "validate": "node scripts/build-content.mjs --check",
     "comuni": "node scripts/aggiorna-comuni.mjs",
     "dev": "npm run content && vite",
-    "build": "npm run content && tsc --noEmit && vite build",
+    "build": "npm run content && tsc --noEmit && vite build && node scripts/build-sw.mjs",
     "preview": "vite preview",
     "test": "npm run content && vitest run"
   },

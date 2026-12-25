@@ -1,0 +1,20 @@
+{
+  "name": "E mo’ che faccio?",
+  "short_name": "E mo’?",
+  "description": "Cosa devi fare e cosa puoi fare nei rapporti con lo Stato, spiegato per punti.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "icons": [
+    { "src": "./icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Le mie scadenze", "url": "./#scadenze" },
+    { "name": "Sto per…", "url": "./#eventi" }
+  ]
+}

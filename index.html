@@ -7,7 +7,13 @@
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)" />
     <title>E mo’ che faccio?</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>" />
+    <meta property="og:title" content="E mo’ che faccio?" />
+    <meta property="og:description" content="Dicci come vivi: ti mostriamo gli obblighi e i diritti che ti riguardano, con le fonti ufficiali." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <link rel="icon" href="./icona.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icona-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body class="min-h-dvh bg-carta font-sans text-inchiostro antialiased pb-[calc(4.25rem+env(safe-area-inset-bottom))] data-questionario:pb-0 sm:pb-0">
     <a href="#app" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-foglio focus:px-4 focus:py-2 focus:font-bold">Vai al contenuto</a>
@@ -15,7 +21,7 @@
     <header class="sticky top-0 z-30 border-b border-linea bg-carta/90 pt-[env(safe-area-inset-top)] backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <h1 class="m-0 text-lg font-bold tracking-tight sm:text-xl">
-          <a href="#situazione" class="flex items-center gap-2 text-inchiostro no-underline"><span aria-hidden="true">🧭</span>E mo’ che faccio?</a>
+          <a href="#situazione" class="flex items-center gap-2 text-inchiostro no-underline"><img src="./icona.svg" alt="" class="size-7 rounded-lg" />E mo’ che faccio?</a>
         </h1>
         <nav aria-label="Modalità" class="hidden gap-1 sm:flex">
           <a href="#situazione" data-scheda="situazione" class="rounded-full px-4 py-2 font-bold text-tenue no-underline hover:bg-foglio hover:text-inchiostro [&[aria-current]]:bg-inchiostro [&[aria-current]]:text-carta">La mia lista</a>
