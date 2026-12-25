@@ -2,6 +2,8 @@ id: cambiare-medico
 titolo: Scegliere o cambiare il medico di base
 categoria: salute
 descrizione: Come scegliere il medico o il pediatra e dove trovare i tuoi documenti sanitari.
+parole: [dottore, dottoressa, pediatra, asl]
+interessa_a: [vive_fuori_sede]
 fasi:
   durante:
     - scelta-medico

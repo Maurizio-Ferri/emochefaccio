@@ -8,6 +8,10 @@ descrizione: >
 ente: Ministero delle Infrastrutture e dei Trasporti
 livello_territoriale: nazionale
 quando: [ha_patente]
+parole: [guida, documento, documenti]
+promemoria:
+  domanda: Scadenza della patente
+  titolo: Rinnova la patente
 fonti:
   - titolo: MIT – Rinnovo patente
     url: https://www.mit.gov.it/rinnovo-patente

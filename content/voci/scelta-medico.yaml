@@ -13,6 +13,8 @@ passi:
   - "Quando il bambino cresce passa al medico di base: chiedi all'ASL da quale età."
 ente: ASL
 livello_territoriale: regionale
+quando: [figlio_in_arrivo]
+parole: [dottore, dottoressa, famiglia, asl, bambino]
 fonti:
   - titolo: Normattiva – Legge 833/1978, art. 25
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-12-23;833~art25

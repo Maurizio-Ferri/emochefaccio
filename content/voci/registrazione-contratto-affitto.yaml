@@ -7,7 +7,8 @@ descrizione: >
   Se il proprietario sceglie la cedolare secca, l'imposta di registro non si paga.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
-quando: [occupa_immobile, in_affitto]
+quando: [{ uno_di: [in_affitto, affitta_immobile] }]
+parole: [locazione, inquilino, casa]
 fonti:
   - titolo: Agenzia delle Entrate – Registrazione di un contratto di locazione (modello RLI)
     url: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/schedainfo-regime-ordinario

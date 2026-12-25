@@ -2,6 +2,7 @@ id: spese-sanitarie
 titolo: Spese mediche in dichiarazione
 categoria: salute
 descrizione: Quali spese sanitarie conservare per pagare meno tasse.
+parole: [farmacia, dentista, visite, scontrini, detrazioni, "730"]
 fasi:
   dopo:
     - spese-detraibili

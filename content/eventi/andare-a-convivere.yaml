@@ -2,6 +2,8 @@ id: andare-a-convivere
 titolo: Andare a convivere
 categoria: famiglia
 descrizione: Cosa dichiarare al Comune quando vai a vivere con il partner e quali diritti ti dà.
+parole: [convivenza, coppia, compagno, compagna, trasferirsi]
+interessa_a: [convive]
 fasi:
   durante:
     - residenza-anagrafica

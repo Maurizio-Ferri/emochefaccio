@@ -8,6 +8,10 @@ descrizione: >
 ente: Obbligo di legge (vigilanza IVASS)
 livello_territoriale: nazionale
 quando: [possiede_veicolo]
+parole: [macchina, auto, moto, polizza]
+promemoria:
+  domanda: Scadenza dell'assicurazione
+  titolo: Rinnova l'assicurazione RCA
 fonti:
   - titolo: IVASS – Assicurazione dei veicoli in Italia
     url: https://www.ivass.it/consumatori/rc-auto/assicurazione-veicoli-italia/index.html

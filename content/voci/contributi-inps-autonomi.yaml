@@ -7,6 +7,8 @@ descrizione: >
   INPS con la Comunicazione Unica. I professionisti con albo e cassa versano alla propria cassa.
 ente: INPS o cassa professionale
 livello_territoriale: nazionale
+quando: [partita_iva]
+parole: [pensione, partita iva, gestione separata, freelance]
 fonti:
   - titolo: INPS – Iscrizione liberi professionisti (Gestione separata)
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.iscrizione-liberi-professionisti-50169.iscrizione-liberi-professionisti.html

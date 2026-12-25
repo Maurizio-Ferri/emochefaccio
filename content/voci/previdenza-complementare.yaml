@@ -8,6 +8,8 @@ descrizione: >
   tassati quando li riceverai.
 ente: COVIP / Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [{ uno_di: [lavoratore_dipendente, partita_iva] }]
+parole: [pensione integrativa, tfr]
 fonti:
   - titolo: Normattiva – D.Lgs. 252/2005, art. 8
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-12-05;252~art8

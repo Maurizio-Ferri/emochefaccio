@@ -9,6 +9,7 @@ descrizione: >
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [possiede_altri_immobili]
+parole: [casa, affitto, rendita, "730"]
 fonti:
   - titolo: Agenzia delle Entrate – Fabbricati nella dichiarazione precompilata
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/semplificata-mod-fabbricati

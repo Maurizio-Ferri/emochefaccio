@@ -2,6 +2,8 @@ id: sposarsi
 titolo: Sposarsi o unirsi civilmente
 categoria: famiglia
 descrizione: Le pratiche al Comune prima delle nozze e la scelta del regime dei beni.
+parole: [matrimonio, nozze, unione civile, sposare]
+interessa_a: [convive]
 fasi:
   prima:
     - pubblicazioni-matrimonio

@@ -12,6 +12,8 @@ passi:
   - "Non aspettare: dopo il termine il diritto si perde."
 ente: INPS
 livello_territoriale: nazionale
+quando: [figlio_in_arrivo]
+parole: [bambino, bebè, neonato, figlio]
 fonti:
   - titolo: INPS – Bonus nuovi nati
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.bonus-nuovi-nati.html

@@ -7,6 +7,7 @@ descrizione: >
 ente: AgID
 livello_territoriale: nazionale
 quando: []
+parole: [pec, raccomandata, posta]
 fonti:
   - titolo: Normattiva – Codice dell'amministrazione digitale, art. 3-bis
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82~art3bis

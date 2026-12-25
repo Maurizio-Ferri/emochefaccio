@@ -13,6 +13,7 @@ passi:
   - "Nella dichiarazione precompilata trovi già le Certificazioni Uniche: controlla che ci siano tutte."
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+parole: [cu, cambio lavoro, conguaglio, "730"]
 fonti:
   - titolo: Agenzia delle Entrate – Istruzioni modello 730/2026 (chi è esonerato)
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/730_istruzioni_2026.pdf

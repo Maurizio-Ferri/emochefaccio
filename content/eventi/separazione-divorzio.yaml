@@ -2,6 +2,7 @@ id: separazione-divorzio
 titolo: Separazione o divorzio
 categoria: famiglia
 descrizione: Cosa cambia per tasse e residenza quando una coppia si separa.
+parole: [separarsi, divorziare, ex, mantenimento]
 fasi:
   dopo:
     - assegno-mantenimento-fisco

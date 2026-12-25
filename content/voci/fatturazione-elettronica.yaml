@@ -8,6 +8,8 @@ descrizione: >
   non puoi usare il Sistema di Interscambio.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [partita_iva]
+parole: [fatture, partita iva, sdi]
 fonti:
   - titolo: Agenzia delle Entrate – Soggetti obbligati alla fattura elettronica ed esonerati
     url: https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/la-fattura-elettronica/chi-e-esonerato-fe

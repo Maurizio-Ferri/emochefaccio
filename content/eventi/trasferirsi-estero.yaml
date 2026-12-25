@@ -2,6 +2,7 @@ id: trasferirsi-estero
 titolo: Trasferirsi all'estero
 categoria: mobilita
 descrizione: Cosa comunicare quando vai a vivere fuori dall'Italia.
+parole: [aire, expat, emigrare, trasloco]
 fasi:
   dopo:
     - iscrizione-aire

@@ -2,6 +2,8 @@ id: figli-a-scuola
 titolo: Figli a scuola
 categoria: famiglia
 descrizione: Come e quando iscriverli e quali spese puoi detrarre.
+parole: [elementari, medie, superiori, asilo, iscrizione, bambino]
+interessa_a: [figli_a_scuola]
 fasi:
   durante:
     - iscrizione-scuola

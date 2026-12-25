@@ -2,6 +2,8 @@ id: vendere-auto
 titolo: Vendere un'auto o una moto
 categoria: mobilita
 descrizione: Come non restare responsabile di bollo e multe dopo la vendita.
+parole: [macchina, scooter, motorino, usata, passaggio]
+interessa_a: [possiede_veicolo]
 fasi:
   durante:
     - vendita-veicolo

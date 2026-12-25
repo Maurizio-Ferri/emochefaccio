@@ -14,6 +14,7 @@ passi:
   - Consap comunica l'esito alla banca, che decide se concederti il mutuo. Se poi non paghi le rate, il Fondo paga la banca ma chiede a te quelle somme.
 ente: Consap
 livello_territoriale: nazionale
+parole: [consap, giovani, banca, comprare]
 fonti:
   - titolo: Consap – Fondo di garanzia per la prima casa
     url: https://www.consap.it/fondo-prima-casa/

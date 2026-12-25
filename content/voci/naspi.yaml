@@ -8,6 +8,8 @@ descrizione: >
   indeterminato, ci sono requisiti in più.
 ente: INPS
 livello_territoriale: nazionale
+quando: [ha_perso_lavoro]
+parole: [perso, lavoro, disoccupato, disoccupata, licenziato, licenziata, licenziamento, sussidio]
 fonti:
   - titolo: INPS – NASpI, indennità mensile di disoccupazione
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html

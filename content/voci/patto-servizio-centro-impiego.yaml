@@ -7,6 +7,8 @@ descrizione: >
   l'indennità può essere ridotta o persa.
 ente: Centro per l'impiego / INPS
 livello_territoriale: regionale
+quando: [ha_perso_lavoro]
+parole: [disoccupato, disoccupazione, collocamento]
 fonti:
   - titolo: INPS – NASpI, indennità mensile di disoccupazione
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html

@@ -2,6 +2,8 @@ id: lavoro-occasionale
 titolo: Fare un lavoro occasionale
 categoria: lavoro
 descrizione: Quando non serve la partita IVA e cosa devi comunque dichiarare.
+parole: [lavoretto, lavoretti, ritenuta, ricevuta]
+interessa_a: [lavori_occasionali]
 fasi:
   durante:
     - prestazione-occasionale

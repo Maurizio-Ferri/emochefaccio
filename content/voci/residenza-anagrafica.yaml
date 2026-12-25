@@ -16,6 +16,7 @@ passi:
 ente: Comune (anagrafe)
 livello_territoriale: comunale
 quando: [occupa_immobile]
+parole: [trasloco, traslocare, cambiare, casa, anagrafe, indirizzo]
 fonti:
   - titolo: ANPR – Cambio di residenza
     url: https://www.anagrafenazionale.interno.it/area-cittadino/cambio-di-residenza/

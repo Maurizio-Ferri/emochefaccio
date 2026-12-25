@@ -9,6 +9,7 @@ descrizione: >
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [occupa_immobile]
+parole: [televisore, televisione, tele, abbonamento]
 fonti:
   - titolo: Agenzia delle Entrate – Canone TV, domande frequenti
     url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/faq-canone-tv

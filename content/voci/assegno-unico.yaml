@@ -14,6 +14,8 @@ passi:
   - "Negli anni seguenti l'assegno continua da solo: rinnova l'ISEE ogni anno e comunica i cambiamenti nella famiglia."
 ente: INPS
 livello_territoriale: nazionale
+quando: [{ uno_di: [ha_figli, figlio_in_arrivo] }]
+parole: [figlio, bambino, assegni familiari]
 fonti:
   - titolo: INPS – Assegno unico e universale per i figli a carico
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html

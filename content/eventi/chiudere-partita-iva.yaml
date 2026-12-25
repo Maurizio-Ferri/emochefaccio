@@ -2,6 +2,8 @@ id: chiudere-partita-iva
 titolo: Chiudere una partita IVA
 categoria: lavoro
 descrizione: Come comunicare la fine dell'attività.
+parole: [cessare, cessazione, autonomo]
+interessa_a: [partita_iva]
 fasi:
   durante:
     - chiusura-partita-iva

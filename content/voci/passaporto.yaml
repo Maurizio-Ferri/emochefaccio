@@ -8,6 +8,10 @@ descrizione: >
   del giudice tutelare.
 ente: Polizia di Stato (Questura)
 livello_territoriale: nazionale
+parole: [viaggio, documento, documenti, questura]
+promemoria:
+  domanda: Scadenza del passaporto
+  titolo: Rinnova il passaporto
 fonti:
   - titolo: Polizia di Stato – Il rilascio del passaporto
     url: https://www.poliziadistato.it/articolo/10301

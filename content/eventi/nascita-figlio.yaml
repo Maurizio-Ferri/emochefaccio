@@ -2,6 +2,8 @@ id: nascita-figlio
 titolo: Nascita di un figlio
 categoria: famiglia
 descrizione: Cosa chiedere già in gravidanza, cosa dichiarare alla nascita e cosa fare nei primi mesi.
+parole: [bambino, bambina, bebè, neonato, gravidanza, incinta, maternità, parto]
+interessa_a: [figlio_in_arrivo]
 fasi:
   prima:
     - congedi-genitoriali

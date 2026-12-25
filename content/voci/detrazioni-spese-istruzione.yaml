@@ -7,6 +7,8 @@ descrizione: >
   tracciabili, come bonifico o carta, altrimenti la detrazione non spetta.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [ha_figli, figli_a_scuola]
+parole: [mensa, tasse universitarie, figli, "730"]
 fonti:
   - titolo: Agenzia delle Entrate – Spese per istruzione e sport (precompilata)
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/semplificata-mod-istruzione-e-sport

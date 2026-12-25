@@ -8,6 +8,10 @@ descrizione: >
 ente: Motorizzazione civile
 livello_territoriale: nazionale
 quando: [possiede_veicolo]
+parole: [macchina, auto, moto, collaudo, officina]
+promemoria:
+  domanda: Scadenza della revisione
+  titolo: Fai la revisione del veicolo
 fonti:
   - titolo: Portale dell'Automobilista – Revisioni
     url: https://www.ilportaledellautomobilista.it/web/portale-automobilista/veicoli/revisioni

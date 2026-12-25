@@ -9,6 +9,8 @@ descrizione: >
   e avvisare i committenti.
 ente: Agenzia delle Entrate / INPS
 livello_territoriale: nazionale
+quando: [lavori_occasionali]
+parole: [ritenuta, ricevuta, lavoretti, freelance]
 fonti:
   - titolo: INPS – I contributi dei lavoratori autonomi occasionali
     url: https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49893.i-contributi-dei-lavoratori-autonomi-occasionali.html

@@ -2,6 +2,8 @@ id: aprire-partita-iva
 titolo: Aprire una partita IVA
 categoria: lavoro
 descrizione: Che regime scegliere, come aprirla, a chi versare i contributi e come fatturare.
+parole: [freelance, autonomo, professionista, ditta, mettersi in proprio]
+interessa_a: [lavori_occasionali]
 fasi:
   prima:
     - regime-forfettario

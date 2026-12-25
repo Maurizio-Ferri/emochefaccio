@@ -9,6 +9,8 @@ descrizione: >
   non conta come guadagno.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [ha_cripto]
+parole: [bitcoin, crypto, criptovaluta]
 fonti:
   - titolo: Agenzia delle Entrate – Estero e cripto attività (precompilata)
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/semplificata-mod-estero-e-cripto-attivit%C3%A0

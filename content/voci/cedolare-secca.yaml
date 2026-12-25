@@ -8,6 +8,8 @@ descrizione: >
   devi avvisare l'inquilino con una raccomandata.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [affitta_immobile]
+parole: [affittare, inquilino, locazione, tasse]
 fonti:
   - titolo: Agenzia delle Entrate – Cedolare secca, scheda informativa
     url: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/scheda-informativa-cedolare-secca-cittadini

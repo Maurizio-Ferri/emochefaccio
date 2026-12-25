@@ -2,6 +2,8 @@ id: assistere-familiare
 titolo: Assistere un familiare con disabilità
 categoria: famiglia
 descrizione: Permessi e congedi per chi lavora e si prende cura di un familiare.
+parole: ["104", caregiver, disabile, anziano, genitori, badante]
+interessa_a: [assiste_familiare]
 fasi:
   durante:
     - permessi-legge-104

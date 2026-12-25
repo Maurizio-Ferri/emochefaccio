@@ -9,6 +9,8 @@ descrizione: >
   fondi comuni l'intermediario applica comunque le imposte.
 ente: Agenzia delle Entrate (tramite l'intermediario)
 livello_territoriale: nazionale
+quando: [investe]
+parole: [azioni, etf, titoli, borsa, risparmi, capital gain]
 fonti:
   - titolo: Normattiva – D.Lgs. 461/1997, art. 6 (regime amministrato)
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-11-21;461~art6!vig=2026-10-29

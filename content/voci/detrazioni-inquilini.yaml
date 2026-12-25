@@ -9,6 +9,7 @@ descrizione: >
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [occupa_immobile, in_affitto]
+parole: [affitto, inquilino, studenti, locazione, "730"]
 fonti:
   - titolo: Agenzia delle Entrate – Istruzioni modello 730/2026 (quadro E, sezione V)
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/730_istruzioni_2026.pdf

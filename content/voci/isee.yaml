@@ -14,6 +14,7 @@ passi:
 ente: INPS
 livello_territoriale: nazionale
 quando: []
+parole: [dsu, bonus, reddito]
 fonti:
   - titolo: INPS – Portale unico ISEE
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html

@@ -9,6 +9,7 @@ descrizione: >
   calcola l'ufficio. È esonerato solo chi rientra insieme in tutte le condizioni previste.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+parole: [eredità, ereditare, erede, testamento, morte]
 fonti:
   - titolo: Agenzia delle Entrate – Dichiarazione di successione, che cos'è
     url: https://www.agenziaentrate.gov.it/portale/schede/dichiarazioni/dichiarazione-di-successione/cosa-dichiarazioni-successione

@@ -2,6 +2,8 @@ id: ristrutturare-casa
 titolo: Ristrutturare casa
 categoria: casa
 descrizione: Le pratiche da fare al Comune e come non perdere le detrazioni.
+parole: [lavori, bonus, bagno, infissi, caldaia, cila]
+interessa_a: [proprietario_abitazione]
 fasi:
   prima:
     - titoli-edilizi-comunali

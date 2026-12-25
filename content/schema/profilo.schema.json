@@ -4,20 +4,40 @@
   "title": "Domande del profilo e regioni",
   "type": "object",
   "additionalProperties": false,
-  "required": ["domande", "regioni"],
+  "required": ["in_evidenza", "gruppi", "domande", "regioni"],
   "properties": {
+    "in_evidenza": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Id delle voci poco conosciute da mostrare a chi non ha ancora risposto.",
+      "items": { "type": "string" }
+    },
+    "gruppi": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Pagine del questionario, in ordine.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titolo"],
+        "properties": { "id": { "type": "string", "pattern": "^[a-z]+$" }, "titolo": { "type": "string" } }
+      }
+    },
     "domande": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "testo"],
+        "required": ["id", "gruppo", "testo"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
-          "testo": { "type": "string" },
+          "gruppo": { "type": "string" },
+          "testo": { "type": "string", "description": "Affermazione in prima persona, da selezionare se vale per sé." },
           "aiuto": { "type": "string" },
-          "mostra_se": { "type": "array", "items": { "type": "string" } }
+          "mostra_se": { "type": "array", "items": { "type": "string" } },
+          "esclude": { "type": "array", "items": { "type": "string" }, "description": "Domande incompatibili: un sì a questa toglie il sì a quelle." }
         }
       }
     },

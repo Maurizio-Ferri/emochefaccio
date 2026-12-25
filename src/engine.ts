@@ -1,22 +1,53 @@
 import type {
-  Catalogo, ComuneElenco, DataEvento, Domanda, ElencoComuni, Evento, Fase, FileLocale, Fonte, Profilo, Scadenza, Voce, VoceRisolta,
+  Catalogo, ComuneElenco, Condizione, DataEvento, DateEventi, DatePromemoria, Domanda, ElencoComuni, Evento, Fase, Fatti, FileLocale,
+  Fonte, GruppoDomande, Profilo, Scadenza, Voce, VoceRisolta,
 } from "./types";
 
 /** Domande da mostrare, date le risposte già date. */
 export function domandeVisibili(domande: Domanda[], risposte: Profilo["risposte"]): Domanda[] {
-  return domande.filter((d) => (d.mostra_se ?? []).every((f) => risposte[f] === true));
+  const attivi = flagAttivi(domande, risposte);
+  return domande.filter((d) => (d.mostra_se ?? []).every((f) => attivi.has(f)));
 }
 
-/** Flag veri, ignorando le risposte a domande che ora sono nascoste. */
+/** Flag veri, ignorando le risposte a domande che ora sono nascoste e quelle incompatibili con una precedente. */
 export function flagAttivi(domande: Domanda[], risposte: Profilo["risposte"]): Set<string> {
   const attivi = new Set<string>();
+  const esclusi = new Set<string>();
   // le domande sono ordinate: una domanda dipende solo da quelle precedenti
   for (const d of domande) {
     const visibile = (d.mostra_se ?? []).every((f) => attivi.has(f));
-    if (visibile && risposte[d.id] === true) attivi.add(d.id);
+    if (!visibile || risposte[d.id] !== true || esclusi.has(d.id)) continue;
+    attivi.add(d.id);
+    for (const e of d.esclude ?? []) esclusi.add(e);
   }
   return attivi;
 }
+
+/** Nuove risposte dopo aver toccato una domanda: un sì toglie il sì alle domande incompatibili. */
+export function rispondi(domande: Domanda[], risposte: Profilo["risposte"], id: string, valore: boolean): Profilo["risposte"] {
+  const nuove = { ...risposte, [id]: valore };
+  if (!valore) return nuove;
+  const incompatibili = domande.filter((d) => d.id === id || d.esclude?.includes(id))
+    .flatMap((d) => (d.id === id ? d.esclude ?? [] : [d.id]));
+  for (const altra of incompatibili) if (nuove[altra]) nuove[altra] = false;
+  return nuove;
+}
+
+/** Chi conferma un gruppo ha guardato tutte le sue domande: quelle non selezionate diventano un no. */
+export function confermaGruppo(domande: Domanda[], risposte: Profilo["risposte"], gruppo: string): Profilo["risposte"] {
+  const nuove = { ...risposte };
+  for (const d of domandeVisibili(domande, risposte)) if (d.gruppo === gruppo) nuove[d.id] ??= false;
+  return nuove;
+}
+
+/** Gruppi con almeno una domanda visibile senza risposta. */
+export function gruppiDaCompletare(catalogo: Catalogo, risposte: Profilo["risposte"]): GruppoDomande[] {
+  const mancanti = new Set(domandeVisibili(catalogo.domande, risposte).filter((d) => risposte[d.id] === undefined).map((d) => d.gruppo));
+  return catalogo.gruppi.filter((g) => mancanti.has(g.id));
+}
+
+const soddisfatta = (c: Condizione, attivi: Set<string>) =>
+  typeof c === "string" ? attivi.has(c) : c.uno_di.some((f) => attivi.has(f));
 
 function localiPerProfilo(catalogo: Catalogo, profilo: Profilo): FileLocale[] {
   const regione = catalogo.locale.regioni.find((r) => r.id === profilo.regione);
@@ -57,7 +88,7 @@ export interface Situazione {
 export function situazione(catalogo: Catalogo, profilo: Profilo): Situazione {
   const attivi = flagAttivi(catalogo.domande, profilo.risposte);
   const voci = catalogo.voci
-    .filter((v) => v.quando !== undefined && v.quando.every((f) => attivi.has(f)))
+    .filter((v) => v.quando !== undefined && v.quando.every((c) => soddisfatta(c, attivi)))
     .map((v) => risolviVoce(v, catalogo, profilo));
   const perTutti = (v: VoceRisolta) => v.quando!.length === 0;
   return {
@@ -65,6 +96,18 @@ export function situazione(catalogo: Catalogo, profilo: Profilo): Situazione {
     puoi: voci.filter((v) => v.tipo === "diritto" && !perTutti(v)),
     strumenti: voci.filter((v) => v.tipo === "diritto" && perTutti(v)),
   };
+}
+
+/** Eventi che possono interessare a chi ha questo profilo, prima quelli legati a più risposte. */
+export function eventiSuggeriti(catalogo: Catalogo, profilo: Profilo): Evento[] {
+  const attivi = flagAttivi(catalogo.domande, profilo.risposte);
+  const punti = (e: Evento) => (e.interessa_a ?? []).filter((f) => attivi.has(f)).length;
+  return catalogo.eventi.filter((e) => punti(e) > 0).sort((a, b) => punti(b) - punti(a));
+}
+
+/** Eventi in cui compare una voce. */
+export function eventiDellaVoce(catalogo: Catalogo, id: string): Evento[] {
+  return catalogo.eventi.filter((e) => FASI.some((f) => e.fasi[f]?.includes(id)));
 }
 
 export const FASI: Fase[] = ["prima", "durante", "dopo"];
@@ -81,24 +124,97 @@ export function vociEvento(catalogo: Catalogo, evento: Evento, profilo: Profilo)
   return risultato;
 }
 
-export function comuniDellaRegione(catalogo: Catalogo, regione?: string): FileLocale[] {
-  return catalogo.locale.comuni.filter((c) => c.regione === regione);
-}
+// --- ricerca ---
 
 const normalizza = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const inParole = (s: string) => normalizza(s).split(/[^a-z0-9]+/).filter(Boolean);
+
+/** Parole che non dicono cosa si cerca: «ho perso il lavoro» cerca «perso» e «lavoro». */
+const PAROLE_VUOTE = new Set(
+  ("a ad al alla alle ai agli allo che chi ci come con cosa da dal dalla dei del della delle devo di e ed fare faccio gli ha ho i il in io " +
+    "l la le lo ma mi mia mie mio miei nel nella non o per posso quando se si sono sta sto su sul sulla tra un una uno vorrei voglio").split(" "),
+);
+
+function paroleCercate(testo: string): string[] {
+  const tutte = inParole(testo);
+  const utili = tutte.filter((p) => !PAROLE_VUOTE.has(p));
+  return utili.length ? utili : tutte;
+}
+
+/** «macchin» trova «macchina»; «multe» trova «multa», ma «bollo» non trova «bolletta». */
+function corrisponde(parola: string, cercata: string): boolean {
+  if (parola.startsWith(cercata)) return true;
+  return cercata.length >= 5 && /[aeiou]$/.test(cercata) && parola.length <= cercata.length + 1 && parola.startsWith(cercata.slice(0, -1));
+}
+
+/** Tutte le parole cercate devono comparire; vale di più se compaiono nei campi con peso alto. 0 = non trovato. */
+function punteggio(cercate: string[], campi: [testo: string, peso: number][]): number {
+  const indice = campi.map(([testo, peso]) => ({ parole: inParole(testo), peso }));
+  let totale = 0;
+  for (const c of cercate) {
+    const migliore = Math.max(0, ...indice.filter((i) => i.parole.some((p) => corrisponde(p, c))).map((i) => i.peso));
+    if (!migliore) return 0;
+    totale += migliore;
+  }
+  return totale;
+}
+
+function ordinaPerPunti<T>(elementi: T[], punti: (e: T) => number): T[] {
+  return elementi.map((e) => ({ e, p: punti(e) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).map((x) => x.e);
+}
 
 /**
- * Eventi che contengono tutte le parole cercate, senza badare ad accenti e maiuscole.
- * Si cerca nel titolo, nella descrizione, nella categoria e nei titoli delle voci dell'evento.
+ * Eventi che contengono tutte le parole cercate, senza badare ad accenti e maiuscole, i più pertinenti per primi.
+ * Si cerca nel titolo, nei sinonimi, nella descrizione, nella categoria e nei titoli delle voci dell'evento.
  */
 export function cercaEventi(catalogo: Catalogo, testo: string, etichetteCategoria: Record<string, string> = {}): Evento[] {
-  const parole = normalizza(testo).split(/\s+/).filter(Boolean);
-  if (!parole.length) return catalogo.eventi;
-  return catalogo.eventi.filter((e) => {
-    const voci = vociDellEvento(catalogo, e).map((v) => v.titolo);
-    const dove = normalizza([e.titolo, e.descrizione, etichetteCategoria[e.categoria] ?? e.categoria, ...voci].join(" "));
-    return parole.every((p) => dove.includes(p));
-  });
+  const cercate = paroleCercate(testo);
+  if (!cercate.length) return catalogo.eventi;
+  return ordinaPerPunti(catalogo.eventi, (e) => punteggio(cercate, [
+    [e.titolo, 4],
+    [(e.parole ?? []).join(" "), 4],
+    [e.descrizione, 2],
+    [etichetteCategoria[e.categoria] ?? e.categoria, 2],
+    [vociDellEvento(catalogo, e).flatMap((v) => [v.titolo, ...(v.parole ?? [])]).join(" "), 1],
+  ]));
+}
+
+/** Voci che contengono tutte le parole cercate, le più pertinenti per prime. Senza testo, nessuna. */
+export function cercaVoci(catalogo: Catalogo, testo: string): Voce[] {
+  const cercate = paroleCercate(testo);
+  if (!cercate.length) return [];
+  return ordinaPerPunti(catalogo.voci, (v) => punteggio(cercate, [
+    [v.titolo, 4],
+    [(v.parole ?? []).join(" "), 4],
+    [v.descrizione, 1],
+    [v.ente, 1],
+  ]));
+}
+
+export interface ComuneTrovato {
+  id: string;
+  nome: string;
+  regione: { id: string; nome: string };
+}
+
+/** Comuni di tutta Italia il cui nome contiene le parole cercate: prima il nome esatto, poi quelli che cominciano così. */
+export function cercaComuni(catalogo: Catalogo, elenco: ElencoComuni, testo: string, massimo = 8): ComuneTrovato[] {
+  const cercate = inParole(testo);
+  if (!cercate.length || cercate.join("").length < 2) return [];
+  const intero = cercate.join(" ");
+  const trovati: (ComuneTrovato & { ordine: number })[] = [];
+  for (const regione of catalogo.regioni) {
+    for (const [id, nome] of elenco[regione.id] ?? []) {
+      const parole = inParole(nome);
+      if (!cercate.every((c) => parole.some((p) => p.startsWith(c)))) continue;
+      const unito = parole.join(" ");
+      trovati.push({ id, nome, regione, ordine: unito === intero ? 0 : unito.startsWith(intero) ? 1 : 2 });
+    }
+  }
+  return trovati
+    .sort((a, b) => a.ordine - b.ordine || a.nome.localeCompare(b.nome, "it"))
+    .slice(0, massimo)
+    .map(({ id, nome, regione }) => ({ id, nome, regione }));
 }
 
 /** Il comune del profilo nell'elenco ufficiale, se c'è. */
@@ -175,11 +291,15 @@ export function dateRichieste(catalogo: Catalogo, evento: Evento): DataEvento[] 
 export interface ScadenzaCalcolata {
   /** stabile tra un export e l'altro: reimportando, il calendario aggiorna invece di duplicare */
   uid: string;
+  voceId: string;
   data: string;
+  /** il giorno da cui si conta (nascita, rogito…), se la scadenza dipende da un evento */
+  inizio?: string;
   titolo: string;
   voce: string;
   annuale: boolean;
-  fonte: Fonte;
+  /** la norma o la pagina che fissa la scadenza; manca nei promemoria, dove la data la dà l'utente */
+  fonte?: Fonte;
 }
 
 /**
@@ -195,7 +315,9 @@ export function scadenzeEvento(catalogo: Catalogo, evento: Evento, dateUtente: R
       if (!data) continue;
       risultato.push({
         uid: `${evento.id}-${voce.id}-${voce.scadenze!.indexOf(s)}`,
+        voceId: voce.id,
         data,
+        ...(inizio ? { inizio } : {}),
         titolo: s.titolo,
         voce: voce.titolo,
         annuale: s.ogni_anno !== undefined,
@@ -204,6 +326,73 @@ export function scadenzeEvento(catalogo: Catalogo, evento: Evento, dateUtente: R
     }
   }
   return risultato.sort((a, b) => a.data.localeCompare(b.data));
+}
+
+/**
+ * Una voce segnata come fatta resta fatta, tranne quando si ripete ogni anno:
+ * passate tutte le sue scadenze annuali dopo quel giorno, torna da fare.
+ */
+export function ancoraFatta(voce: Voce, fattaIl: string | undefined, oggi: string): boolean {
+  if (!fattaIl) return false;
+  const annuali = scadenzeVisibili(voce).filter((s) => s.ogni_anno).map((s) => prossimaRicorrenza(s.ogni_anno!, fattaIl));
+  return !annuali.length || annuali.some((data) => data >= oggi);
+}
+
+/** Voci con un promemoria personale, tranne quelle che le risposte escludono (chi non ha la patente non la rinnova). */
+export function vociConPromemoria(catalogo: Catalogo, profilo: Profilo): Voce[] {
+  const attivi = flagAttivi(catalogo.domande, profilo.risposte);
+  const possibile = (f: string) => attivi.has(f) || profilo.risposte[f] === undefined;
+  return catalogo.voci.filter((v) => v.promemoria &&
+    (v.quando ?? []).every((c) => (typeof c === "string" ? possibile(c) : c.uno_di.some(possibile))));
+}
+
+/**
+ * Tutte le scadenze dell'utente, in ordine di data: quelle annuali delle voci che lo riguardano,
+ * quelle degli eventi di cui ha indicato una data e i suoi promemoria. Le voci già fatte restano fuori.
+ */
+export function scadenzePersonali(
+  catalogo: Catalogo, profilo: Profilo, dateEventi: DateEventi, promemoria: DatePromemoria, fatti: Fatti, oggi: string,
+): ScadenzaCalcolata[] {
+  const s = situazione(catalogo, profilo);
+  // gli strumenti valgono per tutti, ma non tutti li usano: le loro scadenze sarebbero rumore
+  const annuali = [...s.devi, ...s.puoi].flatMap((voce) =>
+    scadenzeVisibili(voce).map((sc): ScadenzaCalcolata => ({
+      uid: `lista-${voce.id}-${voce.scadenze!.indexOf(sc)}`, voceId: voce.id, data: prossimaRicorrenza(sc.ogni_anno!, oggi),
+      titolo: sc.titolo, voce: voce.titolo, annuale: true, fonte: sc.fonte,
+    })));
+  const degliEventi = catalogo.eventi
+    .filter((e) => Object.keys(dateEventi[e.id] ?? {}).length > 0)
+    .flatMap((e) => scadenzeEvento(catalogo, e, dateEventi[e.id], oggi));
+
+  const perId = new Map(catalogo.voci.map((v) => [v.id, v]));
+  const viste = new Set<string>();
+  const daFare = [...annuali, ...degliEventi].filter((x) => {
+    // la stessa scadenza può arrivare dal profilo e da un evento
+    const chiave = `${x.voceId}|${x.titolo}|${x.data}`;
+    if (viste.has(chiave)) return false;
+    viste.add(chiave);
+    // se l'evento è successo dopo, quello che era stato fatto riguardava un'altra volta (il primo figlio, la casa di prima)
+    const fattaIl = fatti[x.voceId];
+    if (fattaIl && x.inizio && fattaIl < x.inizio) return true;
+    return !ancoraFatta(perId.get(x.voceId)!, fattaIl, oggi);
+  });
+  const miei = vociConPromemoria(catalogo, profilo).filter((v) => promemoria[v.id]).map((v): ScadenzaCalcolata => ({
+    uid: `promemoria-${v.id}`, voceId: v.id, data: promemoria[v.id], titolo: v.promemoria!.titolo, voce: v.titolo, annuale: false,
+  }));
+  return [...daFare, ...miei].sort((a, b) => a.data.localeCompare(b.data));
+}
+
+/** Prima le voci da fare con una scadenza, dalla più vicina; poi le altre nell'ordine del catalogo; in fondo le fatte. */
+export function ordinaPerUrgenza<T extends Voce>(voci: T[], scadenze: ScadenzaCalcolata[], fatti: Fatti, oggi: string): T[] {
+  const prossima = new Map<string, string>();
+  for (const s of scadenze) if (!prossima.has(s.voceId)) prossima.set(s.voceId, s.data);
+  const chiave = (v: T) => (ancoraFatta(v, fatti[v.id], oggi) ? "2" : prossima.has(v.id) ? `0${prossima.get(v.id)}` : "1");
+  return [...voci].sort((a, b) => chiave(a).localeCompare(chiave(b)));
+}
+
+/** Giorni da una data all'altra (AAAA-MM-GG): negativi se la seconda è già passata. */
+export function giorniTra(da: string, a: string): number {
+  return Math.round((daIso(a).getTime() - daIso(da).getTime()) / 86_400_000);
 }
 
 const testoIcs = (t: string) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
@@ -224,7 +413,7 @@ function piega(riga: string): string {
   return parti.join("\r\n");
 }
 
-/** File .ics con un evento di un giorno per scadenza; quelle annuali si ripetono ogni anno. */
+/** File .ics con un evento di un giorno per scadenza e un avviso una settimana prima, alle 9; quelle annuali si ripetono ogni anno. */
 export function calendarioIcs(scadenze: ScadenzaCalcolata[], adesso: Date): string {
   const timbro = adesso.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const giorno = (data: string) => data.replace(/-/g, "");
@@ -238,8 +427,13 @@ export function calendarioIcs(scadenze: ScadenzaCalcolata[], adesso: Date): stri
       `DTEND;VALUE=DATE:${giorno(aggiungi(s.data, { giorni: 1 }))}`,
       ...(s.annuale ? ["RRULE:FREQ=YEARLY"] : []),
       `SUMMARY:${testoIcs(s.titolo)}`,
-      `DESCRIPTION:${testoIcs(`${s.voce}. Verifica sulla fonte: ${s.fonte.titolo}.`)}`,
-      `URL:${s.fonte.url}`,
+      `DESCRIPTION:${testoIcs(s.fonte ? `${s.voce}. Verifica sulla fonte: ${s.fonte.titolo}.` : `${s.voce}. Data indicata da te.`)}`,
+      ...(s.fonte ? [`URL:${s.fonte.url}`] : []),
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${testoIcs(s.titolo)}`,
+      "TRIGGER:-P6DT15H",
+      "END:VALARM",
       "END:VEVENT",
     );
   }

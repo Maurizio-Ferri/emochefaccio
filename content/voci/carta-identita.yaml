@@ -9,6 +9,10 @@ descrizione: >
   usarla per i servizi online dopo alcuni anni devi comunque rifarla.
 ente: Comune (rilascio) / Ministero dell'Interno
 livello_territoriale: nazionale
+parole: [cie, documento, documenti]
+promemoria:
+  domanda: Scadenza della carta d'identità
+  titolo: Rinnova la carta d'identità
 fonti:
   - titolo: Ministero dell'Interno – CIE, rilascio e rinnovo in Italia
     url: https://www.cartaidentita.interno.gov.it/richiedi/rilascio-e-rinnovo-in-italia/

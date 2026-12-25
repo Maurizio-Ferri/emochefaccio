@@ -3,8 +3,9 @@ import catalogoJson from "./generated/catalogo.json";
 import comuniJson from "./generated/comuni.json";
 import type { Catalogo, ElencoComuni, Evento, Voce } from "./types";
 import {
-  aggiungi, calendarioIcs, cercaEventi, comuneDelProfilo, dateRichieste, descriviScadenza, domandeVisibili, flagAttivi,
-  scadenzeEvento, scadenzeVisibili, situazione, vociEvento,
+  aggiungi, ancoraFatta, calendarioIcs, cercaComuni, cercaEventi, cercaVoci, comuneDelProfilo, confermaGruppo, dateRichieste,
+  descriviScadenza, domandeVisibili, eventiDellaVoce, eventiSuggeriti, flagAttivi, giorniTra, gruppiDaCompletare, ordinaPerUrgenza, rispondi,
+  scadenzeEvento, scadenzePersonali, scadenzeVisibili, situazione, vociConPromemoria, vociEvento,
 } from "./engine";
 
 const catalogo = catalogoJson as Catalogo;
@@ -23,7 +24,66 @@ describe("domande", () => {
   });
 });
 
+describe("questionario", () => {
+  it("affitto e proprietà della stessa casa si escludono, in entrambi i versi", () => {
+    const affitto = rispondi(catalogo.domande, { occupa_immobile: true, proprietario_abitazione: true }, "in_affitto", true);
+    expect(affitto).toMatchObject({ in_affitto: true, proprietario_abitazione: false });
+    const proprieta = rispondi(catalogo.domande, affitto, "proprietario_abitazione", true);
+    expect(proprieta).toMatchObject({ in_affitto: false, proprietario_abitazione: true });
+    expect(rispondi(catalogo.domande, affitto, "in_affitto", false)).toMatchObject({ in_affitto: false, proprietario_abitazione: false });
+  });
+
+  it("con risposte vecchie incompatibili vale la prima", () => {
+    const attivi = flagAttivi(catalogo.domande, { occupa_immobile: true, in_affitto: true, proprietario_abitazione: true, ha_mutuo: true });
+    expect(attivi.has("in_affitto")).toBe(true);
+    expect(attivi.has("proprietario_abitazione")).toBe(false);
+    expect(attivi.has("ha_mutuo")).toBe(false);
+  });
+
+  it("confermare un gruppo trasforma in no le domande visibili lasciate vuote", () => {
+    const risposte = confermaGruppo(catalogo.domande, { occupa_immobile: true }, "casa");
+    expect(risposte).toMatchObject({ occupa_immobile: true, in_affitto: false, possiede_altri_immobili: false });
+    // nascosta: chi non è proprietario non ha visto la domanda sul mutuo
+    expect(risposte).not.toHaveProperty("ha_mutuo");
+    expect(risposte).not.toHaveProperty("lavoratore_dipendente");
+  });
+
+  it("dice quali gruppi restano da completare", () => {
+    expect(gruppiDaCompletare(catalogo, {}).map((g) => g.id)).toEqual(catalogo.gruppi.map((g) => g.id));
+    const senzaCasa = confermaGruppo(catalogo.domande, {}, "casa");
+    expect(gruppiDaCompletare(catalogo, senzaCasa).map((g) => g.id)).not.toContain("casa");
+  });
+
+  it("ogni gruppo ha almeno una domanda", () => {
+    for (const g of catalogo.gruppi) expect(catalogo.domande.some((d) => d.gruppo === g.id)).toBe(true);
+  });
+});
+
 describe("la mia situazione", () => {
+  it("fa emergere i diritti di chi ha figli, assiste qualcuno o ha perso il lavoro", () => {
+    const puoi = (risposte: Record<string, boolean>) => ids(situazione(catalogo, { risposte }).puoi);
+    expect(puoi({ ha_figli: true })).toContain("assegno-unico");
+    expect(puoi({ figlio_in_arrivo: true })).toEqual(expect.arrayContaining(["assegno-unico", "bonus-nuovi-nati"]));
+    expect(puoi({ ha_perso_lavoro: true })).toContain("naspi");
+    expect(puoi({ vive_fuori_sede: true })).toContain("voto-fuori-sede");
+    // i permessi sono per chi lavora come dipendente
+    expect(puoi({ assiste_familiare: true })).not.toContain("permessi-legge-104");
+    expect(puoi({ assiste_familiare: true, lavoratore_dipendente: true })).toContain("permessi-legge-104");
+  });
+
+  it("il contratto d'affitto va registrato anche da chi affitta la sua casa a qualcuno", () => {
+    const s = situazione(catalogo, { risposte: { possiede_altri_immobili: true, affitta_immobile: true } });
+    expect(ids(s.devi)).toContain("registrazione-contratto-affitto");
+    expect(ids(s.puoi)).toContain("cedolare-secca");
+  });
+
+  it("suggerisce gli eventi legati alle risposte, prima quelli che c'entrano di più", () => {
+    expect(eventiSuggeriti(catalogo, { risposte: {} })).toEqual([]);
+    const suggeriti = eventiSuggeriti(catalogo, { risposte: { lavoratore_dipendente: true, ha_laurea: true } }).map((e) => e.id);
+    expect(suggeriti[0]).toBe("costruire-pensione");
+    expect(suggeriti).toContain("cambio-lavoro");
+  });
+
   it("senza risposte mostra solo le voci valide per tutti", () => {
     const s = situazione(catalogo, { risposte: {} });
     const perTutti = catalogo.voci.filter((v) => v.quando?.length === 0);
@@ -128,7 +188,53 @@ describe("elenco dei comuni", () => {
   });
 });
 
+describe("ricerca", () => {
+  const eventi = (t: string) => cercaEventi(catalogo, t).map((e) => e.id);
+  const voci = (t: string) => cercaVoci(catalogo, t).map((v) => v.id);
+
+  it("capisce le parole che usa la gente", () => {
+    for (const [testo, evento] of [
+      ["macchina", "comprare-auto"], ["licenziato", "perdere-lavoro"], ["trasloco", "cambiare-residenza"], ["incinta", "nascita-figlio"],
+      ["bebè", "nascita-figlio"], ["patente", "rinnovare-documenti"], ["matrimonio", "sposarsi"],
+    ]) expect(eventi(testo), testo).toContain(evento);
+    expect(voci("patente")[0]).toBe("rinnovo-patente");
+    expect(voci("bitcoin")).toEqual(["cripto-attivita"]);
+  });
+
+  it("ignora le parole che non dicono niente", () => {
+    expect(eventi("ho perso il lavoro")[0]).toBe("perdere-lavoro");
+    expect(eventi("devo comprare una casa")[0]).toBe("comprare-casa");
+  });
+
+  it("cerca dall'inizio delle parole, ma perdona singolare e plurale", () => {
+    expect(voci("tari")).toContain("tributo-rifiuti");
+    expect(voci("tari")).not.toContain("codice-fiscale-tessera-sanitaria");
+    expect(voci("bollo")).not.toContain("canone-rai");
+    expect(voci("multe")).toContain("multe-pagamento-ricorso");
+    expect(eventi("macchine")).toContain("comprare-auto");
+  });
+
+  it("senza testo non elenca voci", () => {
+    expect(voci("")).toEqual([]);
+    expect(voci("parolachenonesiste")).toEqual([]);
+  });
+
+  it("trova un comune in tutta Italia, prima il nome esatto", () => {
+    const nomi = (t: string) => cercaComuni(catalogo, elencoComuni, t).map((c) => c.nome);
+    expect(nomi("roma")[0]).toBe("Roma");
+    expect(nomi("reggio emilia")).toEqual(["Reggio nell'Emilia"]);
+    expect(nomi("forli")[0]).toMatch(/^Forl/);
+    expect(cercaComuni(catalogo, elencoComuni, "milano")[0]).toMatchObject({ id: "milano", regione: { id: "lombardia" } });
+    expect(nomi("r")).toEqual([]);
+    expect(nomi("san").length).toBe(8);
+  });
+});
+
 describe("eventi", () => {
+  it("si risale dagli eventi alla voce", () => {
+    expect(eventiDellaVoce(catalogo, "naspi").map((e) => e.id)).toEqual(["perdere-lavoro"]);
+  });
+
   it("la ricerca ignora accenti e maiuscole e guarda anche le voci dell'evento", () => {
     expect(cercaEventi(catalogo, "")).toHaveLength(catalogo.eventi.length);
     expect(cercaEventi(catalogo, "  ")).toHaveLength(catalogo.eventi.length);
@@ -260,6 +366,67 @@ describe("scadenze", () => {
       "nascita-figlio-bonus-nuovi-nati-0": "2027-03-03",
     });
     expect(date("cambio-lavoro", { dimissioni: "2026-11-02" })).toEqual({ "cambio-lavoro-dimissioni-telematiche-0": "2026-11-09" });
+  });
+
+  it("una voce fatta resta fatta, ma se scade ogni anno torna da fare", () => {
+    const annuale: Voce = { ...voce("x", "verificata"), scadenze: [{ titolo: "Rinnova", ogni_anno: "12-31", fonte }] };
+    expect(ancoraFatta(annuale, undefined, "2026-12-26")).toBe(false);
+    expect(ancoraFatta(annuale, "2026-01-10", "2026-12-31")).toBe(true);
+    expect(ancoraFatta(annuale, "2026-01-10", "2027-01-01")).toBe(false);
+    const unaVolta: Voce = { ...voce("y", "verificata"), scadenze: undefined };
+    expect(ancoraFatta(unaVolta, "2020-01-01", "2027-01-01")).toBe(true);
+  });
+
+  it("raccoglie in un solo elenco profilo, eventi e promemoria, senza doppioni né voci fatte", () => {
+    const profilo = { risposte: { ha_figli: true, ha_patente: true } };
+    const dateEventi = { "nascita-figlio": { nascita: "2026-12-20" } };
+    const promemoria = { "rinnovo-patente": "2027-02-01" };
+    const tutte = scadenzePersonali(catalogo, profilo, dateEventi, promemoria, {}, "2026-12-26");
+    expect(tutte.map((s) => s.data)).toEqual([...tutte.map((s) => s.data)].sort());
+    // l'assegno unico arriva sia dalla risposta sui figli sia dall'evento
+    expect(tutte.filter((s) => s.voceId === "assegno-unico" && s.annuale)).toHaveLength(1);
+    // l'ISEE compare grazie all'evento: da solo, uguale per tutti, sarebbe rumore
+    expect(tutte.some((s) => s.voceId === "isee")).toBe(true);
+    expect(scadenzePersonali(catalogo, { risposte: {} }, {}, {}, {}, "2026-12-26")).toEqual([]);
+    expect(tutte.find((s) => s.voceId === "dichiarazione-nascita")?.data).toBe("2026-12-30");
+    expect(tutte.find((s) => s.voceId === "rinnovo-patente")).toMatchObject({ data: "2027-02-01", titolo: "Rinnova la patente" });
+
+    const fatti = scadenzePersonali(catalogo, profilo, dateEventi, promemoria, { "dichiarazione-nascita": "2026-12-22" }, "2026-12-26");
+    expect(fatti.some((s) => s.voceId === "dichiarazione-nascita")).toBe(false);
+
+    // fatta per il primo figlio: per il secondo il termine riparte
+    const secondo = scadenzePersonali(catalogo, profilo, dateEventi, promemoria, { "dichiarazione-nascita": "2024-05-02" }, "2026-12-26");
+    expect(secondo.some((s) => s.voceId === "dichiarazione-nascita")).toBe(true);
+  });
+
+  it("offre i promemoria tranne a chi ha detto che non lo riguardano", () => {
+    const offerti = (risposte: Record<string, boolean>) => ids(vociConPromemoria(catalogo, { risposte }));
+    expect(offerti({})).toEqual(expect.arrayContaining(["rinnovo-patente", "carta-identita", "bollo-auto"]));
+    expect(offerti({ ha_patente: false })).not.toContain("rinnovo-patente");
+    expect(offerti({ ha_patente: false })).toContain("carta-identita");
+  });
+
+  it("mette prima quello che scade prima e in fondo il già fatto", () => {
+    const [a, b, c] = ["a", "b", "c"].map((id) => ({ ...voce(id, "verificata"), scadenze: undefined }));
+    const s = [{ uid: "c", voceId: "c", data: "2027-01-01", titolo: "C", voce: "C", annuale: false }];
+    expect(ids(ordinaPerUrgenza([a, b, c], s, { a: "2026-12-01" }, "2026-12-26"))).toEqual(["c", "b", "a"]);
+  });
+
+  it("conta i giorni che mancano", () => {
+    expect(giorniTra("2026-12-26", "2026-12-31")).toBe(5);
+    expect(giorniTra("2026-03-28", "2026-03-30")).toBe(2);
+    expect(giorniTra("2026-12-26", "2026-12-25")).toBe(-1);
+  });
+
+  it("nel calendario ogni scadenza ha un avviso, e i promemoria non citano fonti", () => {
+    const ics = calendarioIcs(
+      [{ uid: "promemoria-x", voceId: "x", data: "2027-02-01", titolo: "Rinnova la patente", voce: "Rinnovo della patente", annuale: false }],
+      new Date("2026-12-26T08:00:00Z"));
+    const righe = ics.split("\r\n");
+    expect(righe.filter((r) => r === "BEGIN:VALARM")).toHaveLength(1);
+    expect(righe).toContain("TRIGGER:-P6DT15H");
+    expect(ics).toContain("Data indicata da te");
+    expect(ics).not.toContain("URL:");
   });
 
   it("spezza le righe lunghe senza rompere le lettere accentate", () => {

@@ -8,6 +8,7 @@ descrizione: >
 ente: Ministero della Salute (tramite veterinario o ASL)
 livello_territoriale: regionale
 quando: [ha_animale]
+parole: [cane, gatto, chip, veterinario]
 fonti:
   - titolo: Normattiva – D.Lgs. 134/2022, art. 16
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-08-05;134~art16

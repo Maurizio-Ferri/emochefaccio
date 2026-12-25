@@ -7,6 +7,7 @@ descrizione: >
   controlla con una visura che sia stato trascritto, o chiedi tu la trascrizione.
 ente: ACI (PRA)
 livello_territoriale: nazionale
+parole: [auto, macchina, moto, passaggio]
 fonti:
   - titolo: ACI – Vendita di un veicolo, consigli e cautele
     url: https://aci.gov.it/pratica-auto/vendita-di-un-veicolo-consigli-e-cautele/

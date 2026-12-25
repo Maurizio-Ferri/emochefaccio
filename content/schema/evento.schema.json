@@ -20,6 +20,14 @@
         "dopo": { "$ref": "#/definitions/elenco" }
       }
     },
+    "parole": { "$ref": "#/definitions/parole" },
+    "interessa_a": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Flag del profilo per cui l'evento viene suggerito: ne basta uno.",
+      "items": { "type": "string" }
+    },
     "date": {
       "type": "array",
       "minItems": 1,
@@ -37,6 +45,13 @@
     }
   },
   "definitions": {
+    "parole": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Sinonimi e parole comuni con cui la gente cerca l'evento.",
+      "items": { "type": "string", "minLength": 2 }
+    },
     "elenco": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }
   }
 }

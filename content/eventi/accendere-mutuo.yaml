@@ -2,6 +2,8 @@ id: accendere-mutuo
 titolo: Accendere un mutuo per la casa
 categoria: casa
 descrizione: Gli aiuti pubblici per ottenere il mutuo e cosa puoi detrarre dopo.
+parole: [banca, prestito, finanziamento]
+interessa_a: [in_affitto]
 fasi:
   prima:
     - fondo-garanzia-prima-casa

@@ -2,6 +2,8 @@ id: comprare-casa
 titolo: Comprare casa
 categoria: casa
 descrizione: Cosa sapere prima del rogito, cosa si paga e cosa fare una volta entrati.
+parole: [acquisto, rogito, notaio, appartamento, immobile]
+interessa_a: [in_affitto]
 fasi:
   prima:
     - agevolazioni-prima-casa

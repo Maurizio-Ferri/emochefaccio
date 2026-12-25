@@ -8,6 +8,8 @@ descrizione: >
   procedura vale in tutta Italia.
 ente: INPS
 livello_territoriale: nazionale
+quando: [{ uno_di: [malattia_invalidita, assiste_familiare] }]
+parole: [invalido, disabile, "104", handicap, malattia, accompagnamento]
 fonti:
   - titolo: INPS – Domanda di invalidità civile e accertamento sanitario
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html

@@ -13,7 +13,8 @@ passi:
   - "Non aspettare la pensione: dopo un certo tempo i contributi non versati si prescrivono e il datore non può più versarli."
 ente: INPS
 livello_territoriale: nazionale
-quando: [lavoratore_dipendente]
+quando: [{ uno_di: [lavoratore_dipendente, ha_perso_lavoro] }]
+parole: [pensione, contributi]
 fonti:
   - titolo: INPS – Consultazione estratto conto contributivo
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html

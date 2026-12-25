@@ -17,6 +17,7 @@ passi:
 ente: Comune o gestore del servizio rifiuti
 livello_territoriale: comunale
 quando: [occupa_immobile]
+parole: [tari, spazzatura, immondizia, trasloco]
 fonti:
   - titolo: MEF – TARI, disciplina del tributo
     url: https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/Tassa-sui-rifiuti-TARI/disciplina-del-tributo/

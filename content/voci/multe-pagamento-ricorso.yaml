@@ -8,6 +8,7 @@ descrizione: >
   e alla guida non c'eri tu, devi comunicare chi guidava: se non lo fai, ricevi un'altra multa.
 ente: Organo che ha fatto la multa (Codice della strada)
 livello_territoriale: nazionale
+parole: [contravvenzione, autovelox, verbale, punti, sosta]
 fonti:
   - titolo: Normattiva – Codice della strada, art. 202 (pagamento in misura ridotta)
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art202

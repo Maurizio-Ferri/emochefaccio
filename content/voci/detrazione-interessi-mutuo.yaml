@@ -14,6 +14,7 @@ passi:
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [proprietario_abitazione, ha_mutuo]
+parole: [casa, banca, "730"]
 fonti:
   - titolo: Agenzia delle Entrate – Guida interessi passivi per mutui
     url: https://www.agenziaentrate.gov.it/portale/documents/20143/10186910/Interessi_passivi_per_mutui.pdf/b4f0b550-6579-9447-0c71-9db16ed05cc4

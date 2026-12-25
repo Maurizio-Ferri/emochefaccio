@@ -9,6 +9,7 @@ descrizione: >
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [lavoratore_dipendente]
+parole: [cu, cud, stipendio]
 fonti:
   - titolo: Agenzia delle Entrate – Certificazione Unica, che cos'è
     url: https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/che-cos-

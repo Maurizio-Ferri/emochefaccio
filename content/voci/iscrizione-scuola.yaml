@@ -8,6 +8,8 @@ descrizione: >
   della scuola. Alle classi successive si passa senza nuova iscrizione.
 ente: Ministero dell'Istruzione e del Merito
 livello_territoriale: nazionale
+quando: [ha_figli, figli_a_scuola]
+parole: [figli, elementari, medie, superiori, asilo]
 fonti:
   - titolo: Unica (Ministero dell'Istruzione e del Merito) – Iscrizioni on line
     url: https://unica.istruzione.gov.it/it/orientamento/iscrizioni

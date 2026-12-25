@@ -2,6 +2,8 @@ id: ricevere-multa
 titolo: Ricevere una multa stradale
 categoria: fisco
 descrizione: Pagare con lo sconto, fare ricorso o comunicare chi guidava.
+parole: [contravvenzione, autovelox, verbale, punti, sosta]
+interessa_a: [ha_patente]
 fasi:
   durante:
     - multe-pagamento-ricorso

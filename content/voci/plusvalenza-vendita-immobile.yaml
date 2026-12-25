@@ -9,6 +9,7 @@ descrizione: >
   tassato. Per le case con lavori Superbonus le regole sono più severe.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+parole: [vendere, casa, immobile]
 fonti:
   - titolo: Normattiva – TUIR (DPR 917/1986), art. 67 (in vigore fino a fine 2026)
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art67!vig=2026-10-29

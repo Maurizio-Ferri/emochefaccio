@@ -13,6 +13,7 @@ passi:
 ente: Comune
 livello_territoriale: comunale
 quando: [proprietario_abitazione]
+parole: [tasse, prima casa]
 fonti:
   - titolo: MEF – IMU, abitazione principale
     url: https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/disciplina-del-tributo/abitazione-principale/

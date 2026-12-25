@@ -9,6 +9,8 @@ descrizione: >
   attuale o recente.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [partita_iva]
+parole: [partita iva, flat tax, freelance]
 fonti:
   - titolo: Agenzia delle Entrate – Regime forfetario, che cos'è
     url: https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020-professionisti

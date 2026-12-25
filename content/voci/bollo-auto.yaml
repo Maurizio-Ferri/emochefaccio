@@ -9,6 +9,10 @@ descrizione: >
 ente: Regione di residenza
 livello_territoriale: regionale
 quando: [possiede_veicolo]
+parole: [macchina, tassa automobilistica, motorino, scooter]
+promemoria:
+  domanda: Scadenza del bollo
+  titolo: Paga il bollo
 fonti:
   - titolo: ACI – Guida al bollo auto
     url: https://aci.gov.it/approfondimento/guida-al-bollo-auto/

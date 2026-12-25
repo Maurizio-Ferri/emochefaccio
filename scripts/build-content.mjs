@@ -78,13 +78,32 @@ const idVoci = new Set(voci.map((v) => v.id));
 const flag = new Set((profilo?.domande ?? []).map((d) => d.id));
 const idRegioni = new Set((profilo?.regioni ?? []).map((r) => r.id));
 
+const idGruppi = new Set((profilo?.gruppi ?? []).map((g) => g.id));
+const domandePrecedenti = new Set();
 for (const d of profilo?.domande ?? []) {
+  if (!idGruppi.has(d.gruppo)) errore("profilo.yaml", `la domanda "${d.id}" sta in un gruppo sconosciuto: "${d.gruppo}"`);
   for (const f of d.mostra_se ?? []) {
-    if (!flag.has(f)) errore("profilo.yaml", `la domanda "${d.id}" dipende dal flag sconosciuto "${f}"`);
+    // il motore legge le domande in ordine: quella da cui dipende deve venire prima
+    if (!domandePrecedenti.has(f)) errore("profilo.yaml", `la domanda "${d.id}" dipende da "${f}", che non esiste o viene dopo`);
   }
+  for (const f of d.esclude ?? []) {
+    if (!flag.has(f)) errore("profilo.yaml", `la domanda "${d.id}" esclude il flag sconosciuto "${f}"`);
+  }
+  domandePrecedenti.add(d.id);
 }
+for (const id of profilo?.in_evidenza ?? []) {
+  if (!idVoci.has(id)) errore("profilo.yaml", `voce in evidenza inesistente: "${id}"`);
+}
+const flagDi = (quando) => (quando ?? []).flatMap((c) => (typeof c === "string" ? [c] : c.uno_di));
+// una domanda che non cambia niente è una domanda di troppo
+const flagUsati = new Set([
+  ...voci.flatMap((v) => flagDi(v.quando)),
+  ...eventi.flatMap((e) => e.interessa_a ?? []),
+]);
+for (const id of flag) if (!flagUsati.has(id)) errore("profilo.yaml", `la domanda "${id}" non attiva nessuna voce e nessun evento`);
+
 for (const v of voci) {
-  for (const f of v.quando ?? []) {
+  for (const f of flagDi(v.quando)) {
     if (!flag.has(f)) errore(`voci/${v.id}.yaml`, `flag sconosciuto in "quando": "${f}"`);
   }
   // finché una persona non verifica la voce, importi, percentuali e termini stanno solo nelle scadenze
@@ -112,6 +131,9 @@ for (const e of eventi) {
       if (viste.has(id)) errore(`eventi/${e.id}.yaml`, `fase "${fase}": la voce "${id}" compare già in un'altra fase`);
       viste.add(id);
     }
+  }
+  for (const f of e.interessa_a ?? []) {
+    if (!flag.has(f)) errore(`eventi/${e.id}.yaml`, `flag sconosciuto in "interessa_a": "${f}"`);
   }
   const idDate = (e.date ?? []).map((d) => d.id);
   if (new Set(idDate).size !== idDate.length) errore(`eventi/${e.id}.yaml`, `id ripetuto in "date"`);
@@ -168,6 +190,8 @@ if (errori.length) {
 
 const catalogo = {
   generato_il: new Date().toISOString(),
+  in_evidenza: profilo.in_evidenza,
+  gruppi: profilo.gruppi,
   domande: profilo.domande,
   regioni: profilo.regioni,
   voci,

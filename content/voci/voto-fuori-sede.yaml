@@ -7,6 +7,8 @@ descrizione: >
   al Comune dove sei domiciliato, anche online, entro la scadenza fissata; l'iscrizione vale un anno.
 ente: Comune di domicilio / Ministero dell'Interno
 livello_territoriale: nazionale
+quando: [vive_fuori_sede]
+parole: [elezioni, votare, studenti, referendum]
 fonti:
   - titolo: Ministero dell'Interno – Circolare DAIT n. 65 del 15 ottobre 2026 (voto fuori sede)
     url: https://dait.interno.gov.it/elezioni/circolari/circolare-dait-n65-del-15-ottobre-2026

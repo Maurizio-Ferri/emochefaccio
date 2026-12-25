@@ -2,6 +2,8 @@ id: affittare-casa
 titolo: Dare in affitto una casa
 categoria: casa
 descrizione: Come scegliere la tassazione, registrare il contratto e dichiarare l'affitto.
+parole: [locazione, inquilino, proprietario, affitto]
+interessa_a: [possiede_altri_immobili]
 fasi:
   prima:
     - cedolare-secca

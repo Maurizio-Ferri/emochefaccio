@@ -2,6 +2,8 @@ id: perdere-lavoro
 titolo: Perdere il lavoro
 categoria: lavoro
 descrizione: Cosa ti spetta se il rapporto finisce senza che tu l'abbia scelto, e cosa devi fare per non perderlo.
+parole: [licenziato, licenziata, licenziamento, disoccupato, disoccupata, disoccupazione, naspi, perso]
+interessa_a: [ha_perso_lavoro]
 fasi:
   durante:
     - tfr-fine-rapporto

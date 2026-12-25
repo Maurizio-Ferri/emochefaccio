@@ -2,6 +2,7 @@ id: rottamare-veicolo
 titolo: Rottamare un'auto o una moto
 categoria: mobilita
 descrizione: A chi consegnarla e come smettere di pagare il bollo.
+parole: [macchina, demolire, demolizione, rottamazione]
 fasi:
   durante:
     - demolizione-veicolo

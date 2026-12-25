@@ -2,6 +2,8 @@ id: costruire-pensione
 titolo: Pensare alla pensione
 categoria: previdenza
 descrizione: Come controllare i contributi e cosa puoi fare per avere una pensione più alta.
+parole: [contributi, laurea, riscatto, futuro]
+interessa_a: [lavoratore_dipendente, partita_iva, ha_laurea]
 fasi:
   durante:
     - estratto-conto-contributivo

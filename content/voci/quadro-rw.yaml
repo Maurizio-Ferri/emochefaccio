@@ -9,6 +9,8 @@ descrizione: >
   indicare quello che tieni presso un intermediario italiano che applica già le imposte.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
+quando: [beni_estero]
+parole: [estero, ivafe, ivie, conto]
 fonti:
   - titolo: Agenzia delle Entrate – Quadro RW, investimenti e attività finanziarie all'estero
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/quadro-rw

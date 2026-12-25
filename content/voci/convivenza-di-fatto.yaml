@@ -9,6 +9,8 @@ descrizione: >
   muore o lo lascia. Con un notaio o un avvocato si può anche fare un contratto di convivenza.
 ente: Comune (anagrafe)
 livello_territoriale: nazionale
+quando: [convive]
+parole: [coppia, convivere, compagno, compagna, conviventi]
 fonti:
   - titolo: Normattiva – Legge 76/2016 (unioni civili e convivenze)
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2016-05-20;76

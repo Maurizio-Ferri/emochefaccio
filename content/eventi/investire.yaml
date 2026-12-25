@@ -2,6 +2,8 @@ id: investire
 titolo: Investire i risparmi
 categoria: patrimonio
 descrizione: Chi paga le tasse sui guadagni e cosa dichiarare se investi all'estero o in cripto.
+parole: [azioni, etf, borsa, bitcoin, titoli, conto]
+interessa_a: [investe, beni_estero, ha_cripto]
 fasi:
   prima:
     - regime-amministrato

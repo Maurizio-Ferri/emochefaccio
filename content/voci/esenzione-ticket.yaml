@@ -9,6 +9,8 @@ descrizione: >
   Come funziona nel dettaglio dipende dalla Regione.
 ente: ASL / Sistema Tessera Sanitaria
 livello_territoriale: regionale
+quando: [malattia_invalidita]
+parole: [sanità, visite, esami, malattia, reddito]
 fonti:
   - titolo: Sistema Tessera Sanitaria – Esenzioni da reddito
     url: https://sistemats1.sanita.finanze.it/portale/esenzione-da-reddito

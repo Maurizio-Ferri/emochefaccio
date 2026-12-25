@@ -13,6 +13,8 @@ passi:
   - "Non lasciar passare troppo tempo: anche il diritto al TFR si prescrive."
 ente: INPS
 livello_territoriale: nazionale
+quando: [ha_perso_lavoro]
+parole: [liquidazione, licenziamento, dimissioni]
 fonti:
   - titolo: INPS – Fondo di garanzia del TFR e dei crediti di lavoro
     url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50186.fondo-di-garanzia-del-tfr-e-dei-crediti-di-lavoro.html

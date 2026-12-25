@@ -1,29 +1,100 @@
-# Domande della modalità "La mia situazione".
-# Ogni id è un flag usato nel campo `quando` delle voci.
+# Domande della modalità "La mia lista", una pagina per gruppo.
+# Ogni id è un flag usato nel campo `quando` delle voci o in `interessa_a` degli eventi.
+
+# voci che molti non conoscono, mostrate a chi apre il sito per la prima volta
+in_evidenza: [detrazioni-inquilini, voto-fuori-sede, riscatto-laurea]
+
+gruppi:
+  - { id: lavoro, titolo: Lavoro e studi }
+  - { id: casa, titolo: Casa }
+  - { id: famiglia, titolo: Famiglia e salute }
+  - { id: beni, titolo: Auto e risparmi }
+
 domande:
   - id: lavoratore_dipendente
-    testo: Lavori come dipendente?
-  - id: ha_patente
-    testo: Hai la patente di guida?
-  - id: possiede_veicolo
-    testo: Hai un'auto o una moto intestata a te?
+    gruppo: lavoro
+    testo: Lavoro come dipendente
+  - id: partita_iva
+    gruppo: lavoro
+    testo: Ho una partita IVA
+  - id: lavori_occasionali
+    gruppo: lavoro
+    testo: Ogni tanto faccio lavori in proprio senza partita IVA
+  - id: ha_perso_lavoro
+    gruppo: lavoro
+    testo: Ho perso da poco un lavoro da dipendente
+    aiuto: Per esempio per un licenziamento o un contratto finito.
+  - id: ha_laurea
+    gruppo: lavoro
+    testo: Ho una laurea
   - id: occupa_immobile
-    testo: Vivi in una casa tua, in affitto o di proprietà?
-    aiuto: Rispondi no se vivi ancora con i tuoi genitori.
+    gruppo: casa
+    testo: Vivo in una casa mia, in affitto o di proprietà
+    aiuto: Non selezionarla se vivi ancora con i tuoi genitori.
   - id: in_affitto
-    testo: Sei in affitto?
+    gruppo: casa
+    testo: Sono in affitto
     mostra_se: [occupa_immobile]
+    esclude: [proprietario_abitazione]
   - id: proprietario_abitazione
-    testo: La casa in cui vivi è di tua proprietà?
+    gruppo: casa
+    testo: La casa in cui vivo è di mia proprietà
     mostra_se: [occupa_immobile]
   - id: ha_mutuo
-    testo: Stai pagando un mutuo per quella casa?
+    gruppo: casa
+    testo: Sto pagando un mutuo per quella casa
     mostra_se: [proprietario_abitazione]
   - id: possiede_altri_immobili
-    testo: Possiedi immobili oltre alla casa in cui vivi?
+    gruppo: casa
+    testo: Possiedo altri immobili oltre alla casa in cui vivo
     aiuto: Per esempio una seconda casa, un box o un terreno, anche ereditati o in comproprietà.
+  - id: affitta_immobile
+    gruppo: casa
+    testo: Do in affitto una casa
+    mostra_se: [possiede_altri_immobili]
+  - id: vive_fuori_sede
+    gruppo: casa
+    testo: Vivo per un periodo in una Regione diversa da quella di residenza
+    aiuto: Per esempio per studio, lavoro o cure.
+  - id: convive
+    gruppo: famiglia
+    testo: Convivo con il partner, senza matrimonio o unione civile
+  - id: figlio_in_arrivo
+    gruppo: famiglia
+    testo: Aspetto un figlio, o ne è arrivato uno da poco
+  - id: ha_figli
+    gruppo: famiglia
+    testo: Ho figli a carico
+  - id: figli_a_scuola
+    gruppo: famiglia
+    testo: I miei figli vanno a scuola, o ci andranno presto
+    mostra_se: [ha_figli]
+  - id: assiste_familiare
+    gruppo: famiglia
+    testo: Assisto un familiare con una disabilità
+  - id: malattia_invalidita
+    gruppo: famiglia
+    testo: Ho una malattia cronica o un'invalidità
+    aiuto: Come tutte le altre, questa risposta resta solo nel tuo browser.
   - id: ha_animale
-    testo: Hai un cane, un gatto o un altro animale da compagnia?
+    gruppo: famiglia
+    testo: Ho un cane, un gatto o un altro animale da compagnia
+  - id: ha_patente
+    gruppo: beni
+    testo: Ho la patente di guida
+  - id: possiede_veicolo
+    gruppo: beni
+    testo: Ho un'auto o una moto intestata a me
+  - id: investe
+    gruppo: beni
+    testo: Ho risparmi investiti
+    aiuto: Per esempio azioni, obbligazioni o fondi.
+  - id: beni_estero
+    gruppo: beni
+    testo: Ho conti, investimenti o immobili all'estero
+  - id: ha_cripto
+    gruppo: beni
+    testo: Ho criptovalute
 
 regioni:
   - { id: abruzzo, nome: Abruzzo }

@@ -2,6 +2,8 @@ id: cambio-lavoro
 titolo: Cambiare lavoro
 categoria: lavoro
 descrizione: Come dimettersi, cosa ti spetta quando esci e cosa sistemare con il nuovo datore.
+parole: [dimissioni, dimettersi, licenziarsi, nuovo lavoro]
+interessa_a: [lavoratore_dipendente]
 fasi:
   prima:
     - dimissioni-telematiche
