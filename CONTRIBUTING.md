@@ -25,9 +25,20 @@ Restano fuori: servizi per aziende, buone pratiche non obbligatorie, comportamen
 ## Aggiungere una voce
 
 1. Crea `content/voci/<id>.yaml` (l'id deve coincidere con il nome del file). Usa una voce esistente come modello.
-2. Se deve comparire in "La mia situazione", indica in `quando` i flag di `content/profilo.yaml` che la attivano. `quando: []` = vale per tutti. Senza `quando` compare solo dentro gli eventi.
-3. Se fa parte di un evento, aggiungi l'id nella fase giusta di `content/eventi/<evento>.yaml`.
-4. `npm run validate` e apri una Pull Request.
+2. Se deve comparire ne "La mia lista", indica in `quando` i flag di `content/profilo.yaml` che la attivano: devono essere tutti veri. Se ne basta uno, usa `{ uno_di: [flag_a, flag_b] }`. `quando: []` = vale per tutti. Senza `quando` compare solo negli eventi e nella ricerca.
+3. In `parole` metti i sinonimi con cui la gente la cerca ("macchina", "licenziato"): non ripetere le parole del titolo.
+4. Se l'utente ha un documento con una data di scadenza, aggiungi `promemoria` (`domanda` e `titolo`): il sito gli chiede la data e gliela ricorda. Niente regole né termini: quelli stanno nelle `scadenze`.
+5. Se fa parte di un evento, aggiungi l'id nella fase giusta di `content/eventi/<evento>.yaml`.
+6. `npm run validate` e apri una Pull Request.
+
+## Aggiungere una domanda
+
+Le domande stanno in `content/profilo.yaml`, divise in gruppi: ogni gruppo è una pagina del questionario.
+
+- `testo` è un'affermazione in prima persona ("Ho una partita IVA"): chi risponde la seleziona se vale per sé.
+- `mostra_se` la fa comparire solo dopo un'altra risposta, che deve venire prima nel file.
+- `esclude` elenca le domande incompatibili (affitto e proprietà della stessa casa).
+- Ogni domanda deve servire ad almeno una voce (`quando`) o a un evento (`interessa_a`): `npm run validate` lo controlla.
 
 ## Portare una voce al livello 2
 

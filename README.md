@@ -10,6 +10,8 @@ Rispondi a poche domande (o scegli un evento come "comprare casa") e ottieni, pe
 
 - **Sito statico**, nessun server: GitHub Pages.
 - **Le tue risposte restano nel tuo browser** (localStorage). Nessun account, nessun dato inviato.
+- **Tre pagine**: "La mia lista" (doveri e diritti in base alle risposte), "Sto per…" (eventi di vita e ricerca), "Scadenze" (date degli eventi e dei propri documenti, da portare nel calendario).
+- **Funziona senza rete** e si può installare sul telefono. Una copia dei dati si salva e si riapre da un file, in "Gestisci i tuoi dati".
 - **I contenuti sono file YAML** in [`content/`](content/), validati con JSON Schema. Ogni modifica passa da una Pull Request: la cronologia di Git è lo storico delle regole.
 - Ogni voce ha un **livello di maturità**: `bozza`, `controllata` (fonti ricontrollate con l'AI), `verificata` e `completa` (controllate da una persona).
 - **Tutti i comuni italiani** si possono scegliere: l'elenco viene da ISTAT e il sito di ciascun Comune da IndicePA. I dettagli locali ci sono solo per i comuni in `content/locale/comuni/`.
@@ -34,7 +36,7 @@ npm run comuni     # riscarica l'elenco dei comuni (va in rete)
 ```
 content/
   schema/            JSON Schema di voci, eventi, profilo e override
-  profilo.yaml       domande di "La mia situazione" e regioni
+  profilo.yaml       domande di "La mia lista", divise in gruppi, e regioni
   comuni.json        elenco ISTAT dei comuni con il sito istituzionale (generato)
   voci/              un file per ogni dovere o diritto
   eventi/            eventi di vita, divisi in prima / durante / dopo
@@ -42,10 +44,15 @@ content/
   locale/comuni/     override comunali (es. tributo rifiuti)
 scripts/
   build-content.mjs  valida i YAML e genera src/generated/catalogo.json e comuni.json
+  build-sw.mjs       dopo la build, genera dist/sw.js (uso senza rete) dal modello sw.js
   aggiorna-comuni.mjs  scarica l'elenco dei comuni da ISTAT e IndicePA
 src/
   engine.ts          motore delle regole (funzioni pure, testate)
-  main.ts            interfaccia
+  storage.ts         dati salvati nel browser, copia e ripristino (testato)
+  stato.ts           dati dell'utente e catalogo, condivisi tra le pagine
+  main.ts            navigazione
+  ui/                una pagina per file, più gli elementi comuni (base.ts, elenchi.ts, scheda-voce.ts)
+public/              icone e manifest dell'app installabile
 ```
 
 ## Contribuire

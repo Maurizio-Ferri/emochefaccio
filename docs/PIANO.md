@@ -73,7 +73,7 @@ Una voce entra nel catalogo se:
 
 ### Concetti
 
-- **Profilo**: risposte dell'utente alla modalità "La mia situazione" (flag come `possiede_auto`, `lavoratore_dipendente`, `comune_residenza`).
+- **Profilo**: risposte dell'utente alla modalità "La mia lista" (flag come `possiede_auto`, `lavoratore_dipendente`, `comune_residenza`).
 - **Evento di vita**: qualcosa che sta per succedere o è appena successo ("comprare casa", "nascita di un figlio"). Diviso in fasi: **prima**, **durante**, **dopo**.
 - **Voce**: un singolo dovere o diritto.
 - **Override locale**: specializzazione regionale o comunale di una voce generica.
@@ -146,8 +146,9 @@ Una voce generica vale ovunque ("se occupi un immobile devi dichiararlo e pagare
 
 ## 7. Modalità d'uso
 
-1. **"La mia situazione"**: questionario breve → elenco di doveri e diritti attivi oggi, divisi tra "devi" e "puoi".
-2. **"Sto per…"**: esplorazione di un evento di vita futuro → cosa fare prima, durante e dopo.
+1. **"La mia lista"**: questionario a passi → elenco di doveri e diritti attivi oggi, divisi tra "devi" e "puoi", con gli eventi che potrebbero servire.
+2. **"Sto per…"**: esplorazione di un evento di vita futuro → cosa fare prima, durante e dopo. La ricerca trova anche le singole voci e capisce i sinonimi.
+3. **"Scadenze"**: le date degli eventi e quelle dei propri documenti (patente, revisione, bollo…) in un solo elenco, da portare nel calendario.
 
 ## 8. Livelli di maturità dei contenuti
 
@@ -199,7 +200,7 @@ Temi da trasformare in voci di livello 1. Le singole voci elencate sono **spunti
 - Fascicolo sanitario elettronico
 - ISEE e DSU: cos'è, quando serve, come si ottiene
 
-### 11.2 "La mia situazione" (profilo ricorrente)
+### 11.2 "La mia lista" (profilo ricorrente)
 
 **Lavoratore dipendente**
 - Certificazione Unica dal datore di lavoro
@@ -337,7 +338,7 @@ Tempo disponibile: **~4 ore a settimana**, budget zero.
 - [x] Questionario generato dai dati, non scritto a mano
 - [x] Motore che valuta le condizioni e applica gli override
 - [x] Pagina risultati "devi / puoi" con fonti ed etichette di maturità
-- [x] Modalità "La mia situazione" e "Sto per…"
+- [x] Modalità "La mia lista" e "Sto per…"
 - [x] Salvataggio in localStorage e "cancella i miei dati"
 - [x] Test unitari del motore
 
@@ -357,7 +358,9 @@ Tempo disponibile: **~4 ore a settimana**, budget zero.
 ### Fase 4 — Rifinitura (settimane 17-18)
 
 - [x] Export `.ics` (attivo sulle voci verificate)
-- [ ] PWA installabile e offline
+- [x] PWA installabile e offline (da provare su telefoni veri)
+- [x] Promemoria personali e pagina unica delle scadenze
+- [x] Copia e ripristino dei dati su file
 - [ ] Controllo da mobile e accessibilità di base
 - [x] Template issue: "segnala un errore", "proponi una voce"
 
