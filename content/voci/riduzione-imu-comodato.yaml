@@ -21,5 +21,8 @@ fonti:
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1
   - titolo: Agenzia delle Entrate – Modello RAP, contratto di comodato
     url: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-contratti-di-comodato/scheda-informativa-registrazione-contratti-comodato
+  - titolo: MEF – Risoluzione 1/DF del 2016, IMU e comodato
+    url: https://www.finanze.gov.it/export/sites/finanze/.galleries/Documenti/Varie/17-02-16-Risoluzione-comodato-legge-di-stabilita-2016-Definitivo-per-sito.pdf
+controllato_il: 2026-12-26
 verificato_il: null
-maturita: bozza
+maturita: controllata

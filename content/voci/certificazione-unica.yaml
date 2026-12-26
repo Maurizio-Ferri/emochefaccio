@@ -4,11 +4,12 @@ tipo: diritto
 descrizione: >
   Ogni anno il datore di lavoro deve consegnarti la Certificazione Unica, con quanto ti ha pagato e le
   tasse che ha trattenuto. Di solito trattiene in busta paga anche le addizionali all'IRPEF della Regione
-  e del Comune: se non lo ha fatto, o solo in parte, devi presentare la dichiarazione dei redditi.
+  e del Comune: se le devi e non le ha trattenute, o solo in parte, devi presentare la dichiarazione
+  dei redditi.
   Controllala: i suoi dati entrano nella dichiarazione precompilata e la trovi anche nel cassetto fiscale,
   sul sito dell'Agenzia delle Entrate. Se lavori per una famiglia, per esempio come colf o badante, il
   datore non trattiene le tasse e non rilascia la Certificazione Unica: chiedigli una certificazione di
-  quanto ti ha pagato, ti serve per la dichiarazione dei redditi.
+  quanto ti ha pagato, ti serve se devi presentare la dichiarazione dei redditi.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [lavoratore_dipendente]
