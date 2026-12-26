@@ -7,5 +7,6 @@ interessa_a: [proprietario_abitazione, in_comodato]
 fasi:
   prima:
     - titoli-edilizi-comunali
+    - registrazione-comodato
   durante:
     - bonus-edilizi

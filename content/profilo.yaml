@@ -39,7 +39,7 @@ domande:
   - id: in_comodato
     gruppo: casa
     testo: Non pago l'affitto, la casa è dei miei genitori o di altri
-    aiuto: Si chiama comodato d'uso, anche se vi siete accordati solo a voce.
+    aiuto: Di solito si chiama comodato d'uso, anche se vi siete accordati solo a voce.
     mostra_se: [occupa_immobile]
     esclude: [proprietario_abitazione]
   - id: proprietario_abitazione
