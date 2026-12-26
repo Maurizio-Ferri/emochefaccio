@@ -41,6 +41,11 @@ describe("questionario", () => {
     }
   });
 
+  it("matrimonio e convivenza senza matrimonio si escludono, in entrambi i versi", () => {
+    expect(rispondi(catalogo.domande, { convive: true }, "sposato", true)).toMatchObject({ sposato: true, convive: false });
+    expect(rispondi(catalogo.domande, { sposato: true }, "convive", true)).toMatchObject({ sposato: false, convive: true });
+  });
+
   it("con risposte vecchie incompatibili vale la prima", () => {
     const attivi = flagAttivi(catalogo.domande, { occupa_immobile: true, in_affitto: true, proprietario_abitazione: true, ha_mutuo: true });
     expect(attivi.has("in_affitto")).toBe(true);
@@ -83,6 +88,13 @@ describe("la mia situazione", () => {
     const s = situazione(catalogo, { risposte: { possiede_altri_immobili: true, affitta_immobile: true } });
     expect(ids(s.devi)).toContain("registrazione-contratto-affitto");
     expect(ids(s.puoi)).toContain("cedolare-secca");
+  });
+
+  it("chi è sposato e lavora come dipendente scopre le detrazioni per i familiari a carico", () => {
+    const puoi = (risposte: Record<string, boolean>) => ids(situazione(catalogo, { risposte }).puoi);
+    expect(puoi({ sposato: true, lavoratore_dipendente: true })).toContain("detrazioni-familiari-carico");
+    expect(puoi({ sposato: true })).not.toContain("detrazioni-familiari-carico");
+    expect(puoi({ sposato: true })).not.toContain("convivenza-di-fatto");
   });
 
   it("chi vive in comodato vede le voci della casa e del comodato, non quelle di affitto e proprietà", () => {

@@ -13,6 +13,7 @@ passi:
   - Se in busta paga le detrazioni mancano o sono sbagliate, le sistemi con la dichiarazione dei redditi.
 ente: Agenzia delle Entrate (tramite il datore di lavoro)
 livello_territoriale: nazionale
+quando: [lavoratore_dipendente, sposato]
 parole: [figli, coniuge, moglie, marito]
 fonti:
   - titolo: Normattiva – DPR 600/1973, art. 23 (in vigore fino a fine 2026)

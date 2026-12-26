@@ -66,6 +66,10 @@ domande:
     gruppo: casa
     testo: Vivo per un periodo in una Regione diversa da quella di residenza
     aiuto: Per esempio per studio, lavoro o cure.
+  - id: sposato
+    gruppo: famiglia
+    testo: Sono in un matrimonio o in un'unione civile
+    esclude: [convive]
   - id: convive
     gruppo: famiglia
     testo: Convivo con il partner, senza matrimonio o unione civile
