@@ -26,5 +26,10 @@ fonti:
     url: https://sistemats1.sanita.finanze.it/portale/esenzione-da-reddito-come-funziona
   - titolo: Gazzetta Ufficiale – DPCM 12 gennaio 2017 (Livelli essenziali di assistenza)
     url: https://www.gazzettaufficiale.it/eli/id/2017/03/18/17A02015/sg
+  - titolo: Normattiva – Legge 537/1993, art. 8 (esenzioni per età e reddito)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1993-12-24;537~art8
+  - titolo: Regione Emilia-Romagna – Guida alle esenzioni (esempio di una Regione)
+    url: https://salute.regione.emilia-romagna.it/normativa-e-documentazione/linee-di-indirizzo/esenzione-ticket/vademecum_esenzioni.pdf
+controllato_il: 2026-12-26
 verificato_il: null
-maturita: bozza
+maturita: controllata

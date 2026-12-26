@@ -11,7 +11,7 @@ descrizione: >
   dopo, ma se qualcosa cambia devi dirlo subito al datore: le detrazioni che non ti spettano vanno
   restituite.
 passi:
-  - "Quando entri nel nuovo lavoro dichiara al datore, di solito con un suo modulo, che hai diritto alle detrazioni: indica per chi e il codice fiscale di ciascuno."
+  - "Quando entri nel nuovo lavoro dichiara al datore che hai diritto alle detrazioni: indica per chi e il codice fiscale di ciascuno."
   - Se cambi lavoro, fai la dichiarazione anche al nuovo datore.
   - "Chiedi la detrazione solo per i familiari per cui spetta: per i figli più giovani c'è l'assegno unico."
   - Comunica subito al datore ogni cambiamento, per esempio un figlio che supera l'età prevista, un familiare che comincia a guadagnare o una separazione.
@@ -31,5 +31,6 @@ fonti:
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/familiari1
   - titolo: Normattiva – D.Lgs. 117/2026, allegato, art. 12 (testo unico sui redditi, dal 2027)
     url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art12
+controllato_il: 2026-12-26
 verificato_il: null
-maturita: bozza
+maturita: controllata
