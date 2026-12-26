@@ -94,7 +94,7 @@ for (const d of profilo?.domande ?? []) {
 for (const id of profilo?.in_evidenza ?? []) {
   if (!idVoci.has(id)) errore("profilo.yaml", `voce in evidenza inesistente: "${id}"`);
 }
-const flagDi = (quando) => (quando ?? []).flatMap((c) => (typeof c === "string" ? [c] : c.uno_di));
+const flagDi = (quando) => (quando ?? []).flatMap((c) => (typeof c === "string" ? [c] : c.uno_di ?? [c.non]));
 // una domanda che non cambia niente è una domanda di troppo
 const flagUsati = new Set([
   ...voci.flatMap((v) => flagDi(v.quando)),

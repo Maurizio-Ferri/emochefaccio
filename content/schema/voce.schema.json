@@ -20,7 +20,7 @@
     "livello_territoriale": { "enum": ["nazionale", "regionale", "comunale"] },
     "quando": {
       "type": "array",
-      "description": "Condizioni che devono essere tutte vere perché la voce compaia ne 'La mia lista': un flag del profilo, oppure { uno_di: [...] } se basta uno dei flag. Se assente, la voce compare solo dentro gli eventi.",
+      "description": "Condizioni che devono essere tutte vere perché la voce compaia ne 'La mia lista': un flag del profilo, oppure { uno_di: [...] } se basta uno dei flag, oppure { non: flag } se il flag non deve essere attivo. Se assente, la voce compare solo dentro gli eventi.",
       "items": {
         "oneOf": [
           { "type": "string" },
@@ -29,6 +29,12 @@
             "additionalProperties": false,
             "required": ["uno_di"],
             "properties": { "uno_di": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "type": "string" } } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["non"],
+            "properties": { "non": { "type": "string" } }
           }
         ]
       },

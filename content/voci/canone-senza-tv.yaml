@@ -1,0 +1,26 @@
+id: canone-senza-tv
+titolo: Niente canone se non hai la TV
+tipo: diritto
+descrizione: >
+  Se hai a tuo nome il contratto della luce della casa in cui risiedi, il canone ti arriva in bolletta
+  anche se non hai la TV. Per non pagarlo devi dichiarare all'Agenzia delle Entrate che nessuno della
+  tua famiglia anagrafica ha un televisore, in nessuna casa: vale anche uno schermo con il decoder. La dichiarazione va ripetuta ogni anno: se
+  la mandi in ritardo può valere solo per una parte dell'anno. Dichiara il vero: una dichiarazione falsa
+  può avere conseguenze penali.
+ente: Agenzia delle Entrate
+livello_territoriale: nazionale
+quando: [occupa_immobile, senza_tv]
+parole: [canone rai, esenzione, esonero, disdetta, televisore, televisione, bolletta]
+fonti:
+  - titolo: Agenzia delle Entrate – Canone TV, dichiarazione sostitutiva
+    url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv
+  - titolo: Agenzia delle Entrate – Canone TV, domande frequenti
+    url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/faq-canone-tv
+scadenze:
+  - titolo: Dichiara che non hai la TV, per non pagare il canone di quest'anno
+    ogni_anno: "01-31"
+    fonte:
+      titolo: Agenzia delle Entrate – Canone TV, dichiarazione sostitutiva
+      url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv
+verificato_il: null
+maturita: bozza

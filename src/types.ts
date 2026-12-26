@@ -19,7 +19,7 @@ export interface Scadenza {
 }
 
 /** Un flag del profilo, oppure un gruppo di flag di cui ne basta uno. */
-export type Condizione = string | { uno_di: string[] };
+export type Condizione = string | { uno_di: string[] } | { non: string };
 
 /** Data che l'utente legge sul proprio documento (es. la scadenza della patente): il sito gliela ricorda. */
 export interface Promemoria {

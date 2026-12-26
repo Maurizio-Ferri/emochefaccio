@@ -50,6 +50,11 @@ domande:
     gruppo: casa
     testo: Sto pagando un mutuo per quella casa
     mostra_se: [proprietario_abitazione]
+  - id: senza_tv
+    gruppo: casa
+    testo: In casa non abbiamo la TV
+    aiuto: Nessuno della famiglia ne ha una, nemmeno in un'altra casa.
+    mostra_se: [occupa_immobile]
   - id: possiede_altri_immobili
     gruppo: casa
     testo: Possiedo altri immobili oltre alla casa in cui vivo

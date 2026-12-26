@@ -25,7 +25,7 @@ Restano fuori: servizi per aziende, buone pratiche non obbligatorie, comportamen
 ## Aggiungere una voce
 
 1. Crea `content/voci/<id>.yaml` (l'id deve coincidere con il nome del file). Usa una voce esistente come modello.
-2. Se deve comparire ne "La mia lista", indica in `quando` i flag di `content/profilo.yaml` che la attivano: devono essere tutti veri. Se ne basta uno, usa `{ uno_di: [flag_a, flag_b] }`. `quando: []` = vale per tutti. Senza `quando` compare solo negli eventi e nella ricerca.
+2. Se deve comparire ne "La mia lista", indica in `quando` i flag di `content/profilo.yaml` che la attivano: devono essere tutti veri. Se ne basta uno, usa `{ uno_di: [flag_a, flag_b] }`; se un flag non deve essere attivo, usa `{ non: flag }`. `quando: []` = vale per tutti. Senza `quando` compare solo negli eventi e nella ricerca.
 3. In `parole` metti i sinonimi con cui la gente la cerca ("macchina", "licenziato"): non ripetere le parole del titolo.
 4. Se l'utente ha un documento con una data di scadenza, aggiungi `promemoria` (`domanda` e `titolo`): il sito gli chiede la data e gliela ricorda. Niente regole né termini: quelli stanno nelle `scadenze`.
 5. Se fa parte di un evento, aggiungi l'id nella fase giusta di `content/eventi/<evento>.yaml`.

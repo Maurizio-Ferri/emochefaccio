@@ -14,6 +14,7 @@ fasi:
   dopo:
     - scelta-medico
     - canone-rai
+    - canone-senza-tv
 date:
   - id: trasferimento
     domanda: Giorno in cui vai ad abitare nella nuova casa

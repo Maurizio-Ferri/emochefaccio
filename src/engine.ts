@@ -46,8 +46,10 @@ export function gruppiDaCompletare(catalogo: Catalogo, risposte: Profilo["rispos
   return catalogo.gruppi.filter((g) => mancanti.has(g.id));
 }
 
-const soddisfatta = (c: Condizione, attivi: Set<string>) =>
-  typeof c === "string" ? attivi.has(c) : c.uno_di.some((f) => attivi.has(f));
+function soddisfatta(c: Condizione, attivi: Set<string>, vero = (f: string) => attivi.has(f)): boolean {
+  if (typeof c === "string") return vero(c);
+  return "non" in c ? !attivi.has(c.non) : c.uno_di.some(vero);
+}
 
 function localiPerProfilo(catalogo: Catalogo, profilo: Profilo): FileLocale[] {
   const regione = catalogo.locale.regioni.find((r) => r.id === profilo.regione);
@@ -343,7 +345,7 @@ export function vociConPromemoria(catalogo: Catalogo, profilo: Profilo): Voce[] 
   const attivi = flagAttivi(catalogo.domande, profilo.risposte);
   const possibile = (f: string) => attivi.has(f) || profilo.risposte[f] === undefined;
   return catalogo.voci.filter((v) => v.promemoria &&
-    (v.quando ?? []).every((c) => (typeof c === "string" ? possibile(c) : c.uno_di.some(possibile))));
+    (v.quando ?? []).every((c) => soddisfatta(c, attivi, possibile)));
 }
 
 /**

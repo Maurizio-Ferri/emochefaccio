@@ -8,7 +8,7 @@ descrizione: >
   gli anziani con reddito basso, ne sono esenti.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
-quando: [occupa_immobile]
+quando: [occupa_immobile, { non: senza_tv }]
 parole: [televisore, televisione, tele, abbonamento]
 fonti:
   - titolo: Agenzia delle Entrate – Canone TV, domande frequenti

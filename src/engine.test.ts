@@ -73,6 +73,18 @@ describe("questionario", () => {
 });
 
 describe("la mia situazione", () => {
+  it("una condizione { non } spegne la voce e il suo promemoria solo quando la risposta è sì", () => {
+    const patente = catalogo.voci.find((v) => v.id === "rinnovo-patente")!;
+    const finto: Catalogo = { ...catalogo, voci: [{ ...patente, quando: [{ non: "ha_patente" }] }] };
+    const visibile = (risposte: Record<string, boolean>) => {
+      const s = situazione(finto, { risposte });
+      return [[...s.devi, ...s.puoi].length, vociConPromemoria(finto, { risposte }).length];
+    };
+    expect(visibile({})).toEqual([1, 1]);
+    expect(visibile({ ha_patente: false })).toEqual([1, 1]);
+    expect(visibile({ ha_patente: true })).toEqual([0, 0]);
+  });
+
   it("fa emergere i diritti di chi ha figli, assiste qualcuno o ha perso il lavoro", () => {
     const puoi = (risposte: Record<string, boolean>) => ids(situazione(catalogo, { risposte }).puoi);
     expect(puoi({ ha_figli: true })).toContain("assegno-unico");
@@ -95,6 +107,16 @@ describe("la mia situazione", () => {
     expect(puoi({ sposato: true, lavoratore_dipendente: true })).toContain("detrazioni-familiari-carico");
     expect(puoi({ sposato: true })).not.toContain("detrazioni-familiari-carico");
     expect(puoi({ sposato: true })).not.toContain("convivenza-di-fatto");
+  });
+
+  it("chi non ha la TV trova come evitare il canone, al posto del canone da pagare", () => {
+    const casa = { occupa_immobile: true };
+    const con = situazione(catalogo, { risposte: casa });
+    expect(ids(con.devi)).toContain("canone-rai");
+    expect(ids(con.puoi)).not.toContain("canone-senza-tv");
+    const senza = situazione(catalogo, { risposte: { ...casa, senza_tv: true } });
+    expect(ids(senza.devi)).not.toContain("canone-rai");
+    expect(ids(senza.puoi)).toContain("canone-senza-tv");
   });
 
   it("chi vive in comodato vede le voci della casa e del comodato, non quelle di affitto e proprietà", () => {
