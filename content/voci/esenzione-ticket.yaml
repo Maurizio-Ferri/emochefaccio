@@ -2,20 +2,28 @@ id: esenzione-ticket
 titolo: Esenzione dal ticket sanitario
 tipo: diritto
 descrizione: >
-  Puoi non pagare il ticket per reddito, per una malattia cronica, invalidante o rara, o per invalidità.
-  Per patologia o invalidità l'attestato lo rilascia la ASL. Per reddito il medico verifica il diritto
-  negli elenchi del Sistema Tessera Sanitaria e lo indica sulla ricetta; se non risulti nell'elenco ma
-  pensi di averne diritto, puoi presentare un'autocertificazione alla ASL.
-  Come funziona nel dettaglio dipende dalla Regione.
+  Puoi non pagare il ticket su alcune visite ed esami, o su tutti, per una malattia cronica o rara, per
+  invalidità, in gravidanza oppure per reddito. Per reddito non basta guadagnare poco: contano anche
+  l'età o la condizione, per esempio essere disoccupato. Per malattia o invalidità chiedi l'esenzione
+  alla ASL. Per reddito chiedi al medico di controllare se sei negli elenchi del Sistema Tessera
+  Sanitaria e di scrivere il codice sulla ricetta: lo fa solo se glielo chiedi. Se non risulti ma pensi
+  di averne diritto, puoi presentare un'autocertificazione alla ASL: se poi non ti spettava, devi
+  restituire quanto non hai pagato. I dettagli dipendono dalla Regione.
 ente: ASL / Sistema Tessera Sanitaria
 livello_territoriale: regionale
-quando: [malattia_invalidita]
-parole: [sanità, visite, esami, malattia, reddito]
+quando: [{ uno_di: [malattia_invalidita, ha_perso_lavoro, figlio_in_arrivo] }]
+parole: [sanità, visite, esami, malattia, reddito, gravidanza, disoccupato]
 fonti:
+  - titolo: Ministero della Salute – Ticket ed esenzioni
+    url: https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/ticket-ed-esenzioni/
+  - titolo: Ministero della Salute – Esenzioni per malattie croniche
+    url: https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/esenzioni-malattie-croniche/
+  - titolo: Ministero della Salute – Esenzioni per invalidità
+    url: https://www.salute.gov.it/new/it/tema/esenzioni-dal-ticket/esenzioni-invalidita/
   - titolo: Sistema Tessera Sanitaria – Esenzioni da reddito
     url: https://sistemats1.sanita.finanze.it/portale/esenzione-da-reddito
-  - titolo: Normattiva – DM 329/1999 (esenzioni per malattie croniche e invalidanti)
-    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.sanita:decreto:1999-05-28;329
+  - titolo: Sistema Tessera Sanitaria – Esenzioni da reddito, come funziona
+    url: https://sistemats1.sanita.finanze.it/portale/esenzione-da-reddito-come-funziona
   - titolo: Gazzetta Ufficiale – DPCM 12 gennaio 2017 (Livelli essenziali di assistenza)
     url: https://www.gazzettaufficiale.it/eli/id/2017/03/18/17A02015/sg
 verificato_il: null

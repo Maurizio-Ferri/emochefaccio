@@ -90,6 +90,8 @@ describe("la mia situazione", () => {
     expect(puoi({ ha_figli: true })).toContain("assegno-unico");
     expect(puoi({ figlio_in_arrivo: true })).toEqual(expect.arrayContaining(["assegno-unico", "bonus-nuovi-nati"]));
     expect(puoi({ ha_perso_lavoro: true })).toContain("naspi");
+    // l'esenzione dal ticket non è solo per chi è malato
+    for (const flag of ["malattia_invalidita", "ha_perso_lavoro", "figlio_in_arrivo"]) expect(puoi({ [flag]: true })).toContain("esenzione-ticket");
     expect(puoi({ vive_fuori_sede: true })).toContain("voto-fuori-sede");
     // i permessi sono per chi lavora come dipendente
     expect(puoi({ assiste_familiare: true })).not.toContain("permessi-legge-104");
@@ -105,6 +107,7 @@ describe("la mia situazione", () => {
   it("chi è sposato e lavora come dipendente scopre le detrazioni per i familiari a carico", () => {
     const puoi = (risposte: Record<string, boolean>) => ids(situazione(catalogo, { risposte }).puoi);
     expect(puoi({ sposato: true, lavoratore_dipendente: true })).toContain("detrazioni-familiari-carico");
+    expect(puoi({ ha_figli: true, lavoratore_dipendente: true })).toContain("detrazioni-familiari-carico");
     expect(puoi({ sposato: true })).not.toContain("detrazioni-familiari-carico");
     expect(puoi({ sposato: true })).not.toContain("convivenza-di-fatto");
   });
@@ -215,7 +218,7 @@ describe("override locali", () => {
   it("segnala il dettaglio mancante per un luogo non mappato", () => {
     const s = situazione(catalogo, { risposte, regione: "toscana" });
     const bollo = s.devi.find((v) => v.id === "bollo-auto")!;
-    expect(bollo.ente).toBe("Regione di residenza");
+    expect(bollo.ente).toBe(catalogo.voci.find((v) => v.id === "bollo-auto")!.ente);
     expect(bollo.dettaglio_locale_mancante).toBe(true);
   });
 

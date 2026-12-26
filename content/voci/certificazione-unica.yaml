@@ -2,10 +2,13 @@ id: certificazione-unica
 titolo: Certificazione Unica dal datore di lavoro
 tipo: diritto
 descrizione: >
-  Ogni anno il datore di lavoro deve consegnarti la Certificazione Unica, con quanto ti ha pagato
-  e le tasse che ha trattenuto. Tra queste ci sono anche le addizionali all'IRPEF della Regione e del
-  Comune: le trattiene lui in busta paga, tu non devi pagarle a parte. Controllala: i suoi dati
-  entrano nella dichiarazione precompilata e la trovi anche nel cassetto fiscale.
+  Ogni anno il datore di lavoro deve consegnarti la Certificazione Unica, con quanto ti ha pagato e le
+  tasse che ha trattenuto. Di solito trattiene in busta paga anche le addizionali all'IRPEF della Regione
+  e del Comune: se non lo ha fatto, o solo in parte, devi presentare la dichiarazione dei redditi.
+  Controllala: i suoi dati entrano nella dichiarazione precompilata e la trovi anche nel cassetto fiscale,
+  sul sito dell'Agenzia delle Entrate. Se lavori per una famiglia, per esempio come colf o badante, il
+  datore non trattiene le tasse e non rilascia la Certificazione Unica: chiedigli una certificazione di
+  quanto ti ha pagato, ti serve per la dichiarazione dei redditi.
 ente: Agenzia delle Entrate
 livello_territoriale: nazionale
 quando: [lavoratore_dipendente]
@@ -17,10 +20,16 @@ fonti:
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/w/faq-non-ho-la-certificazione-unica-cosa-posso-fare-
   - titolo: Agenzia delle Entrate – Precompilata, cosa contiene
     url: https://infoprecompilata.agenziaentrate.gov.it/portale/cosa-contiene
-  - titolo: MEF – Addizionale regionale all'IRPEF
-    url: https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Addizionale-regionale-allIRPEF/disciplina-del-tributo/
-  - titolo: MEF – Addizionale comunale all'IRPEF, disciplina del tributo
-    url: https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Addizionale-comunale-allIRPEF/disciplina-del-tributo/
+  - titolo: Agenzia delle Entrate – Precompilata, redditi di lavoro (quadro RC)
+    url: https://infoprecompilata.agenziaentrate.gov.it/portale/web/guest/quadro-rc
+  - titolo: Agenzia delle Entrate – Istruzioni modello 730/2026
+    url: https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/730_istruzioni_2026.pdf
+  - titolo: Normattiva – DPR 322/1998, art. 4 (Certificazione Unica)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1998-07-22;322~art4
+  - titolo: Normattiva – D.Lgs. 446/1997, art. 50 (addizionale regionale)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art50
+  - titolo: Normattiva – D.Lgs. 360/1998, art. 1 (addizionale comunale)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-09-28;360~art1
 controllato_il: null
 verificato_il: null
 maturita: bozza

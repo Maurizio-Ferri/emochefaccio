@@ -2,10 +2,12 @@ id: passaporto
 titolo: Richiedere o rinnovare il passaporto
 tipo: dovere
 descrizione: >
-  Il passaporto si chiede alla Questura, prenotando online con SPID o CIE; nei piccoli Comuni che
-  partecipano al progetto Polis è in prova la domanda all'ufficio postale. Ha una validità limitata, più breve per i minori.
-  Per il passaporto di un figlio minorenne serve l'assenso di entrambi i genitori o, in mancanza,
-  del giudice tutelare.
+  Il passaporto si chiede alla Questura o a un commissariato, di solito prenotando online con SPID o CIE;
+  per un'urgenza documentata puoi rivolgerti direttamente alla Questura. In molti Comuni puoi fare la
+  domanda anche in un ufficio postale abilitato, con un costo in più: controlla prima se vale per il tuo
+  caso. Ha una validità limitata, più breve per i minori. Per il passaporto di un figlio minorenne serve
+  l'assenso di entrambi i genitori; se uno dei due non lo dà, serve l'autorizzazione del giudice
+  tutelare. Per il tuo passaporto, invece, non serve il consenso dell'altro genitore.
 ente: Polizia di Stato (Questura)
 livello_territoriale: nazionale
 parole: [viaggio, documento, documenti, questura]
@@ -17,7 +19,9 @@ fonti:
     url: https://www.poliziadistato.it/articolo/10301
   - titolo: Polizia di Stato – Passaporto per i minori ed espatrio
     url: https://www.poliziadistato.it/articolo/passaporto-per-i-minori-e-espatrio
-  - titolo: MIMIT – Passaporti negli uffici postali dei piccoli Comuni (fase sperimentale)
-    url: https://www.mimit.gov.it/it/notizie-stampa/mimit-al-via-la-fase-sperimentale-del-servizio-di-rilascio-e-rinnovo-dei-passaporti-presso-gli-uffici-postali-dei-comuni-con-meno-di-15mila-abitanti
+  - titolo: Questura di Bergamo – Passaporto negli uffici postali (esempio di una provincia)
+    url: https://questure.poliziadistato.it/it/Bergamo/articolo/1252577b7b140ce03997352175
+  - titolo: Normattiva – Legge 1185/1967, art. 6 (dove si presenta la domanda)
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-11-21;1185~art6
 verificato_il: null
 maturita: bozza
