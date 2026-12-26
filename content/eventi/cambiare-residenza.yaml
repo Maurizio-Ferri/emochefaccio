@@ -3,10 +3,11 @@ titolo: Cambiare casa o città
 categoria: casa
 descrizione: Cosa dichiarare quando ti trasferisci e cosa aggiornare nella nuova casa.
 parole: [trasloco, traslocare, trasferirsi, indirizzo]
-interessa_a: [in_affitto, vive_fuori_sede]
+interessa_a: [in_affitto, in_comodato, vive_fuori_sede]
 fasi:
   prima:
     - registrazione-contratto-affitto
+    - registrazione-comodato
   durante:
     - residenza-anagrafica
     - tributo-rifiuti

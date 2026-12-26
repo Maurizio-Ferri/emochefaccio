@@ -33,6 +33,14 @@ describe("questionario", () => {
     expect(rispondi(catalogo.domande, affitto, "in_affitto", false)).toMatchObject({ in_affitto: false, proprietario_abitazione: false });
   });
 
+  it("chi vive in una casa in prestito non è né in affitto né proprietario", () => {
+    const base = { occupa_immobile: true };
+    for (const altra of ["in_affitto", "proprietario_abitazione"]) {
+      expect(rispondi(catalogo.domande, { ...base, [altra]: true }, "in_comodato", true)).toMatchObject({ in_comodato: true, [altra]: false });
+      expect(rispondi(catalogo.domande, { ...base, in_comodato: true }, altra, true)).toMatchObject({ in_comodato: false, [altra]: true });
+    }
+  });
+
   it("con risposte vecchie incompatibili vale la prima", () => {
     const attivi = flagAttivi(catalogo.domande, { occupa_immobile: true, in_affitto: true, proprietario_abitazione: true, ha_mutuo: true });
     expect(attivi.has("in_affitto")).toBe(true);
@@ -75,6 +83,20 @@ describe("la mia situazione", () => {
     const s = situazione(catalogo, { risposte: { possiede_altri_immobili: true, affitta_immobile: true } });
     expect(ids(s.devi)).toContain("registrazione-contratto-affitto");
     expect(ids(s.puoi)).toContain("cedolare-secca");
+  });
+
+  it("chi vive in comodato vede le voci della casa e del comodato, non quelle di affitto e proprietà", () => {
+    const s = situazione(catalogo, { risposte: { occupa_immobile: true, in_comodato: true } });
+    expect(ids(s.devi)).toEqual(expect.arrayContaining(["registrazione-comodato", "tributo-rifiuti", "residenza-anagrafica"]));
+    expect(ids(s.puoi)).toContain("riduzione-imu-comodato");
+    const tutte = ids([...s.devi, ...s.puoi]);
+    for (const id of ["registrazione-contratto-affitto", "detrazioni-inquilini", "imu-abitazione-principale"]) expect(tutte).not.toContain(id);
+  });
+
+  it("il comodato riguarda anche chi presta la casa", () => {
+    const s = situazione(catalogo, { risposte: { possiede_altri_immobili: true, presta_immobile: true } });
+    expect(ids(s.devi)).toContain("registrazione-comodato");
+    expect(ids(s.puoi)).toContain("riduzione-imu-comodato");
   });
 
   it("suggerisce gli eventi legati alle risposte, prima quelli che c'entrano di più", () => {

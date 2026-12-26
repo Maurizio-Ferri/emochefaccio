@@ -1,0 +1,20 @@
+id: riduzione-imu-comodato
+titolo: IMU ridotta sulla casa prestata a un figlio o a un genitore
+tipo: diritto
+descrizione: >
+  Chi lascia usare gratis una casa a un figlio o a un genitore, che ci abita come abitazione
+  principale, può pagare meno IMU. Lo sconto è del proprietario: se la casa è dei tuoi genitori, dillo
+  a loro. Il contratto di comodato va registrato. Il proprietario deve avere residenza e dimora nello
+  stesso Comune e non può possedere altre abitazioni in Italia, tranne quella in cui abita.
+  Le case di lusso sono escluse.
+ente: Comune
+livello_territoriale: comunale
+quando: [{ uno_di: [in_comodato, presta_immobile] }]
+parole: [comodato, uso gratuito, prestito, genitori, tasse, casa]
+fonti:
+  - titolo: MEF – IMU, agevolazioni
+    url: https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/disciplina-del-tributo/agevolazioni/
+  - titolo: Agenzia delle Entrate – Modello RAP, contratto di comodato
+    url: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-contratti-di-comodato/scheda-informativa-registrazione-contratti-comodato
+verificato_il: null
+maturita: bozza

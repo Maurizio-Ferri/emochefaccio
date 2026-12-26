@@ -29,11 +29,17 @@ domande:
     testo: Ho una laurea
   - id: occupa_immobile
     gruppo: casa
-    testo: Vivo in una casa mia, in affitto o di proprietà
-    aiuto: Non selezionarla se vivi ancora con i tuoi genitori.
+    testo: Vivo per conto mio, da solo o con altri
+    aiuto: In una casa in affitto, di proprietà o in prestito. Non selezionarla se vivi ancora con i tuoi genitori.
   - id: in_affitto
     gruppo: casa
     testo: Sono in affitto
+    mostra_se: [occupa_immobile]
+    esclude: [in_comodato, proprietario_abitazione]
+  - id: in_comodato
+    gruppo: casa
+    testo: Non pago l'affitto, la casa è dei miei genitori o di altri
+    aiuto: Si chiama comodato d'uso, anche se vi siete accordati solo a voce.
     mostra_se: [occupa_immobile]
     esclude: [proprietario_abitazione]
   - id: proprietario_abitazione
@@ -51,6 +57,10 @@ domande:
   - id: affitta_immobile
     gruppo: casa
     testo: Do in affitto una casa
+    mostra_se: [possiede_altri_immobili]
+  - id: presta_immobile
+    gruppo: casa
+    testo: Lascio usare gratis una casa a un figlio, a un genitore o ad altri
     mostra_se: [possiede_altri_immobili]
   - id: vive_fuori_sede
     gruppo: casa

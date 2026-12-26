@@ -1,0 +1,22 @@
+id: registrazione-comodato
+titolo: Registrazione del comodato, se è scritto
+tipo: dovere
+descrizione: >
+  Se vivi gratis in una casa di altri, per esempio dei tuoi genitori, avete un contratto di comodato,
+  anche se vi siete accordati solo a voce. Se è scritto va registrato all'Agenzia delle Entrate entro
+  un termine, pagando l'imposta di registro e quella di bollo. Se è a voce di norma non è obbligatorio,
+  ma registrarlo serve per alcune agevolazioni, come l'IMU ridotta per il proprietario o la detrazione
+  dei lavori di ristrutturazione che paghi tu.
+ente: Agenzia delle Entrate
+livello_territoriale: nazionale
+quando: [{ uno_di: [in_comodato, presta_immobile] }]
+parole: [comodato, uso gratuito, prestito, genitori, casa, rap]
+fonti:
+  - titolo: Agenzia delle Entrate – Comodato
+    url: https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/affitto/comodato
+  - titolo: Agenzia delle Entrate – Modello RAP, contratto di comodato
+    url: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-contratti-di-comodato/scheda-informativa-registrazione-contratti-comodato
+  - titolo: Agenzia delle Entrate – Ristrutturazioni edilizie, chi può usufruirne
+    url: https://www.agenziaentrate.gov.it/portale/chi-puo-usufruirne-ristrutturazione-2025
+verificato_il: null
+maturita: bozza
