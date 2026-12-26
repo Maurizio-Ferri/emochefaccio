@@ -18,10 +18,11 @@ fonti:
   - titolo: Agenzia delle Entrate – Canone TV, domande frequenti
     url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/faq-canone-tv
 scadenze:
-  - titolo: "Dichiara che non hai la TV: entro questa data vale per tutto l'anno appena iniziato"
+  - titolo: "Dichiara che non hai la TV, da luglio fino a questa data: vale per l'intero anno della scadenza"
     ogni_anno: "01-31"
     fonte:
       titolo: Agenzia delle Entrate – Canone TV, dichiarazione sostitutiva
       url: https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv
+controllato_il: 2026-12-26
 verificato_il: null
-maturita: bozza
+maturita: controllata

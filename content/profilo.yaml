@@ -53,7 +53,7 @@ domande:
   - id: senza_tv
     gruppo: casa
     testo: In casa non abbiamo la TV
-    aiuto: Né tu né chi è nella tua famiglia anagrafica, nemmeno in un'altra casa.
+    aiuto: Né tu né chi è nel tuo stato di famiglia, nemmeno in un'altra casa.
     mostra_se: [occupa_immobile]
   - id: possiede_altri_immobili
     gruppo: casa
