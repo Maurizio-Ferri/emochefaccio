@@ -28,6 +28,7 @@ scadenze:
       url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-12-29;230~art6
   - titolo: Presenta l'ISEE per avere gli arretrati dell'assegno unico da marzo
     ogni_anno: "06-30"
+    si_apre: "01-01"
     fonte:
       titolo: INPS – Assegno unico e universale per i figli a carico
       url: https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html

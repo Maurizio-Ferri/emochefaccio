@@ -376,9 +376,10 @@ export function scadenzePersonali(
     const chiave = `${x.voceId}|${x.titolo}|${x.data}`;
     if (viste.has(chiave)) return false;
     viste.add(chiave);
-    // se l'evento è successo dopo, quello che era stato fatto riguardava un'altra volta (il primo figlio, la casa di prima)
+    // una scadenza contata da un evento vale una volta sola: è a posto se la voce è stata fatta da quel giorno in poi;
+    // se è stata fatta prima, riguardava un'altra volta (il primo figlio, la casa di prima)
     const fattaIl = fatti[x.voceId];
-    if (fattaIl && x.inizio && fattaIl < x.inizio) return true;
+    if (fattaIl && x.inizio) return fattaIl < x.inizio;
     return !ancoraFatta(perId.get(x.voceId)!, fattaIl, oggi);
   });
   const miei = vociConPromemoria(catalogo, profilo).filter((v) => promemoria[v.id]).map((v): ScadenzaCalcolata => ({

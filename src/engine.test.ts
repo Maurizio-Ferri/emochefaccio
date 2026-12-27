@@ -454,6 +454,19 @@ describe("scadenze", () => {
     expect(scadenze("2027-07-01")).toEqual(["2028-01-31"]);
   });
 
+  it("l'assegno unico torna da fare a gennaio per l'ISEE nuovo, senza riproporre il termine della nascita già rispettato", () => {
+    const scadenze = (fattaIl: string, oggi: string) =>
+      scadenzePersonali(catalogo, { risposte: { ha_figli: true } }, { "nascita-figlio": { nascita: "2026-10-20" } }, {}, { "assegno-unico": fattaIl }, oggi)
+        .filter((s) => s.voceId === "assegno-unico").map((s) => s.data);
+    expect(scadenze("2026-11-05", "2026-12-31")).toEqual([]);
+    expect(scadenze("2026-11-05", "2027-01-01")).toEqual(["2027-06-30"]);
+    // ISEE fatto a marzo: vale fino a fine anno, dopo giugno non c'è niente da rifare
+    expect(scadenze("2027-03-05", "2027-12-31")).toEqual([]);
+    expect(scadenze("2027-03-05", "2028-01-01")).toEqual(["2028-06-30"]);
+    // fatta prima della nascita: resta il termine per il nuovo nato, mentre l'ISEE è a posto fino a gennaio
+    expect(scadenze("2026-09-01", "2026-12-26")).toEqual(["2027-02-17"]);
+  });
+
   it("raccoglie in un solo elenco profilo, eventi e promemoria, senza doppioni né voci fatte", () => {
     const profilo = { risposte: { ha_figli: true, ha_patente: true } };
     const dateEventi = { "nascita-figlio": { nascita: "2026-12-20" } };
