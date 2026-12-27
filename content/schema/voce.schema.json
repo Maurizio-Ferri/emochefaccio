@@ -96,6 +96,7 @@
       "properties": {
         "titolo": { "type": "string", "minLength": 3 },
         "ogni_anno": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "description": "Scadenza fissa ogni anno, MM-GG." },
+        "si_apre": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$", "description": "Da quando si può fare, ogni anno, per la scadenza che segue, MM-GG: da quel giorno la voce fatta torna da fare." },
         "dal": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Id della data, chiesta dall'evento, da cui si conta (es. nascita, rogito)." },
         "giorni": { "type": "integer", "minimum": 1 },
         "mesi": { "type": "integer", "minimum": 1 },
@@ -103,7 +104,7 @@
       },
       "oneOf": [
         { "required": ["ogni_anno"], "not": { "anyOf": [{ "required": ["dal"] }, { "required": ["giorni"] }, { "required": ["mesi"] }] } },
-        { "required": ["dal"], "not": { "required": ["ogni_anno"] }, "oneOf": [{ "required": ["giorni"] }, { "required": ["mesi"] }] }
+        { "required": ["dal"], "not": { "anyOf": [{ "required": ["ogni_anno"] }, { "required": ["si_apre"] }] }, "oneOf": [{ "required": ["giorni"] }, { "required": ["mesi"] }] }
       ]
     }
   }

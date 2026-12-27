@@ -12,6 +12,8 @@ export interface Fonte {
 export interface Scadenza {
   titolo: string;
   ogni_anno?: string;
+  /** MM-GG: da quando si può fare, ogni anno, per la scadenza che segue. Solo con `ogni_anno`. */
+  si_apre?: string;
   dal?: string;
   giorni?: number;
   mesi?: number;

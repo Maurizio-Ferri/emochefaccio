@@ -332,12 +332,15 @@ export function scadenzeEvento(catalogo: Catalogo, evento: Evento, dateUtente: R
 
 /**
  * Una voce segnata come fatta resta fatta, tranne quando si ripete ogni anno:
- * passate tutte le sue scadenze annuali dopo quel giorno, torna da fare.
+ * passate tutte le sue scadenze annuali dopo quel giorno, torna da fare. Se una scadenza dice da quando
+ * si può rifare (`si_apre`), conta quel giorno: chi ha fatto la voce prima non ha coperto la scadenza seguente.
  */
 export function ancoraFatta(voce: Voce, fattaIl: string | undefined, oggi: string): boolean {
   if (!fattaIl) return false;
-  const annuali = scadenzeVisibili(voce).filter((s) => s.ogni_anno).map((s) => prossimaRicorrenza(s.ogni_anno!, fattaIl));
-  return !annuali.length || annuali.some((data) => data >= oggi);
+  const annuali = scadenzeVisibili(voce).filter((s) => s.ogni_anno);
+  return !annuali.length || annuali.some((s) => s.si_apre
+    ? oggi < prossimaRicorrenza(s.si_apre, aggiungi(fattaIl, { giorni: 1 }))
+    : oggi <= prossimaRicorrenza(s.ogni_anno!, fattaIl));
 }
 
 /** Voci con un promemoria personale, tranne quelle che le risposte escludono (chi non ha la patente non la rinnova). */

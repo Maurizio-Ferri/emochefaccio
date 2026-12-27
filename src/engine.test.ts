@@ -436,6 +436,24 @@ describe("scadenze", () => {
     expect(ancoraFatta(unaVolta, "2020-01-01", "2027-01-01")).toBe(true);
   });
 
+  it("una voce che si può rifare solo da un certo giorno torna da fare quel giorno", () => {
+    const tv = catalogo.voci.find((v) => v.id === "canone-senza-tv")!;
+    // da febbraio a giugno la dichiarazione vale solo per l'anno in corso: da luglio serve quella per l'anno dopo
+    expect(ancoraFatta(tv, "2027-03-10", "2027-06-30")).toBe(true);
+    expect(ancoraFatta(tv, "2027-03-10", "2027-07-01")).toBe(false);
+    // da luglio a gennaio vale per tutto l'anno della scadenza: fino al luglio dopo non c'è niente da rifare
+    for (const fattaIl of ["2026-07-01", "2026-12-27", "2027-01-31"]) {
+      expect(ancoraFatta(tv, fattaIl, "2027-06-30")).toBe(true);
+      expect(ancoraFatta(tv, fattaIl, "2027-07-01")).toBe(false);
+    }
+
+    const profilo = { risposte: { occupa_immobile: true, senza_tv: true } };
+    const scadenze = (oggi: string) => scadenzePersonali(catalogo, profilo, {}, {}, { "canone-senza-tv": "2027-03-10" }, oggi)
+      .filter((s) => s.voceId === "canone-senza-tv").map((s) => s.data);
+    expect(scadenze("2027-06-30")).toEqual([]);
+    expect(scadenze("2027-07-01")).toEqual(["2028-01-31"]);
+  });
+
   it("raccoglie in un solo elenco profilo, eventi e promemoria, senza doppioni né voci fatte", () => {
     const profilo = { risposte: { ha_figli: true, ha_patente: true } };
     const dateEventi = { "nascita-figlio": { nascita: "2026-12-20" } };

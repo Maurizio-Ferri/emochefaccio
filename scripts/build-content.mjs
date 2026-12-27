@@ -114,11 +114,13 @@ for (const v of voci) {
     }
   }
   for (const s of v.scadenze ?? []) {
-    if (!s.ogni_anno) continue;
-    const [mese, giorno] = s.ogni_anno.split("-").map(Number);
-    // un anno non bisestile: il 29 febbraio non è una scadenza annuale
-    if (new Date(Date.UTC(2025, mese - 1, giorno)).getUTCDate() !== giorno) {
-      errore(`voci/${v.id}.yaml`, `scadenza "${s.titolo}": "${s.ogni_anno}" non è una data valida ogni anno`);
+    for (const data of [s.ogni_anno, s.si_apre]) {
+      if (!data) continue;
+      const [mese, giorno] = data.split("-").map(Number);
+      // un anno non bisestile: il 29 febbraio non è una data annuale
+      if (new Date(Date.UTC(2025, mese - 1, giorno)).getUTCDate() !== giorno) {
+        errore(`voci/${v.id}.yaml`, `scadenza "${s.titolo}": "${data}" non è una data valida ogni anno`);
+      }
     }
   }
 }

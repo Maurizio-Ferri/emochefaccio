@@ -44,6 +44,6 @@ Le domande stanno in `content/profilo.yaml`, divise in gruppi: ogni gruppo è un
 
 - `passi`: cosa fare, in ordine, in frasi brevi. Valgono le stesse regole della descrizione.
 - `scadenze`: ognuna ha un `titolo` (l'azione), una `fonte` (la norma o la pagina che la fissa) e una data:
-  - `ogni_anno: "MM-GG"` per una scadenza fissa ogni anno;
+  - `ogni_anno: "MM-GG"` per una scadenza fissa ogni anno. Se si può fare solo da un certo giorno, aggiungi `si_apre: "MM-GG"`: chi ha segnato la voce come fatta la ritrova da fare da quel giorno, invece che dopo la scadenza;
   - `dal` più `giorni` o `mesi` per una scadenza contata da un fatto (`dal: nascita`, `giorni: 10`). La data di partenza la chiede l'evento, nel suo elenco `date` (`id`, `domanda`, `riferimento`). Negli eventi che non chiedono quella data la scadenza non compare.
 - Le scadenze contengono giorni e date anche in bozza, ma il sito le mostra e le esporta nel calendario (`.ics`) solo quando la voce è almeno `controllata`. Verificare una voce di livello 2 significa controllare anche ogni scadenza sulla sua fonte.
